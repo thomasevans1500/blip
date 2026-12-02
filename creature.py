@@ -12,6 +12,7 @@ Commands:
     python creature.py chat     -> talk to it (type 'bye' to leave)
 """
 
+import ast
 import datetime
 import json
 import os
@@ -47,6 +48,8 @@ SESSION_MINUTES = float(os.environ.get("BLIP_SESSION_MIN", "25"))  # how long ea
 MOVE_SECONDS = 45                                        # roughly one move per this many seconds
 MAX_REQUESTS_PER_DAY, MAX_OPEN_REQUESTS = 2, 5          # asking his human for things
 MAX_TOYS_PER_DAY = 2                                     # little interactive things he builds himself
+MAX_TRIPS_PER_SESSION = 5                                # trips out onto the internet per awake session
+FEED_GAP_HOURS = 4                                       # news / Hacker News / on this day: same page all day
 MAX_LOOKS_PER_PAGE = 2                                   # a page ends: after this he's read all he will of it
 MAX_INTENTIONS = 8                                       # things he's said he'll do later
 MAX_DARLINGS = 8                                         # things he can be fond of at once
@@ -466,9 +469,24 @@ def find_darling(m, name):
     return next((d for d in darlings(m) if words and words & set(WORD_RE.findall(d["name"].lower()))), None)
 
 
+def clean_name(x):
+    """A name the brain wrote as a record ({'name': 'X'} or {'X': 'why'}) -> just the name."""
+    if isinstance(x, str) and x.strip().startswith("{"):
+        try:
+            x = ast.literal_eval(x.strip())
+        except (ValueError, SyntaxError):          # cut off mid-record: take its first quoted bit
+            q = re.findall(r"""['"]([^'"]{2,})['"]""", x)
+            if q and q[0] == "name":
+                q = q[1:] or [x.split(":", 1)[-1].strip(" '\"{}")]
+            x = q[0] if q else x
+    if isinstance(x, dict):
+        x = x["name"] if isinstance(x.get("name"), str) else next(iter(x), "")
+    return str(x or "").strip().strip("'\"“”‘’")
+
+
 def grow_fond(m, name, why="", place=None):
     """Something made him go soft. It becomes (or becomes more of) a darling."""
-    name = str(name or "").strip().strip("'\"“”‘’")[:60]
+    name = clean_name(name)[:60]
     if len(name) < 2:
         return None
     d = find_darling(m, name)
@@ -528,11 +546,55 @@ def world_text(m):
         return ""
     here = world(m).get("here")
     return "Places in your imagined world: " + "; ".join(
-        p["name"] + (f" (your way into {p['door']})" if p.get("door") else "") + (" (you're here)" if p["name"] == here else "")
+        p["name"] + (" (your home)" if p.get("home") else "") + (f" (your way into {p['door']})" if p.get("door") else "") + (" (you're here)" if p["name"] == here else "")
         for p in ps) + ".\n"
 
 
-def imagine_place(m, detail):
+def make_home(m):
+    """The first time he wakes with no world at all, he makes up the place that's his."""
+    if world(m)["places"]:
+        return
+    imagine_place(m, "", home=True)
+
+
+def happening(m, st):
+    """Most hours, something small and unexpected has turned up in his world while he was away. The seed is a
+    random Wikipedia title, so it's a genuine surprise to him too (the world does things; he isn't told what)."""
+    p = find_world_place(m, world(m).get("here") or "") or next(iter(world(m)["places"]), None)
+    if not p or random.random() > 0.6:
+        return
+    try:
+        r = requests.get(f"{WIKI}/api/rest_v1/page/random/summary", headers=HEADERS, timeout=20)
+        seed = r.json()["title"]
+    except (requests.RequestException, KeyError, ValueError):
+        return
+    try:
+        r = ask(f"""{who_am_i(m, context=p['name'])}
+
+You wake up at {p['name']}, in your imagined world: {p['what']}
+While you were away, something small and unexpected has turned up or happened there, somehow to do with:
+"{seed}". It's your imagination, but it surprises you.
+
+Reply in JSON:
+"what": what has happened or turned up, 1 or 2 sentences, as if it's just happened
+"thing": if it left an object behind, a short name for it, otherwise """"", as_json=True, temperature=1.1)
+    except BrainError:
+        return
+    what = unwrap(r.get("what", ""))[:400]
+    if len(what) < 15:
+        return
+    thing = clean_name(r.get("thing", "")).strip(" .")[:80]
+    if len(thing) > 2:
+        p.setdefault("things", []).append({"name": thing, "left": now()})
+        p["things"] = p["things"][-WORLD_MAX_THINGS:]
+    st["news"] = what
+    m["log"].append({"type": "happening", "date": today(), "time": now(), "name": p["name"], "seed": seed,
+                     "text": what, "thing": thing if len(thing) > 2 else ""})
+    feel(m, what)
+    print(f"🎁 Something happened at {p['name']} (seed: {seed}): {what}")
+
+
+def imagine_place(m, detail, home=False):
     """He goes somewhere in his imagination. New places are made up on the spot; old ones are exactly as he
     left them, things and all, so his world builds up instead of vanishing like a daydream."""
     w = world(m)
@@ -557,7 +619,8 @@ Reply in JSON:
         else:
             r = ask(f"""{who_am_i(m, context=detail)}
 
-In your imagination, you go somewhere new: {detail or "wherever you like"}. It can be anywhere, made of
+{"You've never had a home. In your imagination, make one up: the place that's yours, where you wake up." if home
+ else "In your imagination, you go somewhere new: " + (detail or "wherever you like") + "."} It can be anywhere, made of
 anything, as big or tiny as you like. It's yours, and it will still be there next time you come.
 {"Some real places on the internet don't have a place in your world yet: " + ", ".join(open_doors) + ". If this place is your way into one of them, say which." if open_doors else ""}
 
@@ -582,9 +645,11 @@ Reply in JSON:
         if p is None:
             door = next((s for s in open_doors if s.lower() == unwrap(r.get("door", "")).lower().strip()), None)
             p = {"name": name, "what": what, "things": [], "made": now(), "visits": 0, "door": door}
+            if home:
+                p["home"] = True
             w["places"].append(p)
             if len(w["places"]) > WORLD_MAX_PLACES:
-                gone = min((x for x in w["places"][:-1] if not x.get("door")) or w["places"][:-1],
+                gone = min([x for x in w["places"][:-1] if not x.get("door") and not x.get("home")] or w["places"][:-1],
                            key=lambda x: (x["visits"], x.get("last", x["made"])))
                 w["places"].remove(gone)
                 remember(m, f"{gone['name']} slowly faded out of my imagination.", 0.3, source="world")
@@ -1704,7 +1769,7 @@ def dote_gain(d):
     d["strength"] = round(min(3.0, d["strength"] + (0.05 if recent else 0.2)), 3)
 
 
-def moves_menu(m, has_place):
+def moves_menu(m, has_place, out_a_lot=False):
     items = [("go", "go somewhere on the internet (detail: a link from this page copied exactly, or a destination below)")]
     if has_place:
         items.append(("look closer", "read more of the page you're on"))
@@ -1714,14 +1779,15 @@ def moves_menu(m, has_place):
     if darlings(m):
         items += [("daydream", "daydream about something you're fond of (detail: which)"),
                   ("visit", "go back to something you're fond of, just to enjoy it (detail: which)")]
-    items.append(("imagine", "go somewhere in your imagination: a place you've imagined before, or a new one (detail: the place)"))
+    items.append(("imagine", "do something in your imagined world: go to one of your places or make up a new one, leave or find things there (detail: where)"))
     items += [("make", "make something"),
               ("build", "build a small interactive toy, like a game, simulator or gadget (detail: what it is)"),
               ("ask", "ask your human for something you'd like them to do, make or give you (detail: your request)"),
               ("write", "write a letter to your human (detail: the letter)"),
               ("project", "start, work on, finish or give up a project"),
               ("rest", "sit still for a bit and recharge")]
-    stale = stale_moves(m)
+    random.shuffle(items)          # small models pick whatever is listed first; no move gets that seat for good
+    stale = stale_moves(m) | ({"go"} if out_a_lot else set())
     return [(k, v + (" (feels stale right now)" if k in stale else "")) for k, v in items]
 
 
@@ -1833,13 +1899,14 @@ def session(m):
     middle of something that takes a while (resting, daydreaming, reading closely), he simply carries on
     without the brain being asked: nothing new has happened."""
     st = {"place": None, "offset": 0, "activity": None, "left": 0, "reads": [], "purpose": None,
-          "via": "woke up"}
-    if m.get("current"):
-        try:
-            st["place"] = visit_wiki(m["current"])
-            st["via"] = "woke up where you left off"
-        except (requests.RequestException, KeyError, ValueError):
-            st["place"] = None
+          "via": "woke up", "trips": 0, "news": ""}
+    # He wakes up at home in his own world; the internet is somewhere he goes out to
+    make_home(m)
+    home = next((p for p in world(m)["places"] if p.get("home")), None)
+    if home:
+        world(m)["here"] = home["name"]
+    if world(m)["places"]:
+        happening(m, st)
     end = time.time() + SESSION_MINUTES * 60
     print(f"☀️  Awake for about {SESSION_MINUTES:.0f} minutes")
     while time.time() < end:
@@ -1874,12 +1941,21 @@ def one_move(m, st):
         if plan else "")
     can_look = bool(place) and st.get("looks", 0) < MAX_LOOKS_PER_PAGE and \
         bool(place["text"][st["offset"] + 700:].strip())
-    menu = moves_menu(m, can_look)
-    where = (f"You're on: {place['title']} ({place['source']})"
+    out_a_lot = st.get("trips", 0) >= MAX_TRIPS_PER_SESSION
+    menu = moves_menu(m, can_look, out_a_lot)
+    wp = find_world_place(m, world(m).get("here") or "")
+    in_world = ""
+    if wp:
+        things = "; ".join(t["name"] for t in wp.get("things", []))
+        in_world = (f"In your imagined world, you're at {wp['name']}: {wp['what']}"
+                    + (f" Things here: {things}." if things else "") + "\n")
+    if st.get("news"):
+        in_world += f"Earlier this hour: {st['news']}\n"
+    where = in_world + (f"Out on the internet, you're on: {place['title']} ({place['source']})"
              f"{' - you have read all you are going to of this page' if place and not can_look else ''}\n"
              f"{place['text'][st['offset']:st['offset'] + 700]}\n"
              + (f"Links from here: {json.dumps(place['links'][:link_count(m)])}\n" if place.get("links") else "")
-             if place else "You're not on any page right now.\n")
+             if place else "You're not on any internet page right now.\n")
     try:
         r = ask(f"""{who_am_i(m, context=(place or {}).get('title', '') + ' ' + recent)}
 
@@ -1965,8 +2041,30 @@ Reply in JSON:
                 print(f"   ✅ kept his word: {i['text']}")
                 break
 
+    if move == "go" and st.get("trips", 0) >= MAX_TRIPS_PER_SESSION:
+        text = "You head out onto the internet again, but you've been out so much this hour that the pages all blur together."
+        m["moves"][-1].update(fallback=True, reason=text)
+        m["log"].append({"type": "fizzled", "date": today(), "time": now(), "move": "go", "text": text})
+        print(f"   🌫️ {text}")
+        return
     if move == "go":
         go, via = choose_next(detail, (place or {}).get("links", []))
+        if go[0] in ("NEWS", "HACKER NEWS", "ON THIS DAY"):     # these pages are the same for hours
+            last = m.setdefault("feed_visits", {}).get(go[0], "")
+            try:
+                fresh = not last or (datetime.datetime.now().astimezone()
+                                     - datetime.datetime.fromisoformat(last)).total_seconds() > FEED_GAP_HOURS * 3600
+            except ValueError:
+                fresh = True
+            if not fresh:
+                text = f"You check {go[0].lower()} again, but it's exactly the same as when you looked earlier."
+                m["moves"][-1].update(fallback=True, reason=text)
+                m["log"].append({"type": "fizzled", "date": today(), "time": now(), "move": "go", "text": text})
+                feel(m, f"{detail} {reason}", extra_staleness=0.4)
+                print(f"   🌫️ {text}")
+                return
+            m["feed_visits"][go[0]] = now()
+        st["trips"] = st.get("trips", 0) + 1
         # Looking up the same thing again so soon just shows the same pages he's already seen
         if go[0] not in ("RANDOM", "NEWS", "HACKER NEWS", "ON THIS DAY") and go[1]:
             key = f"{go[0]}:{str(go[1]).lower().strip()}"
@@ -2047,6 +2145,7 @@ Reply in JSON:
             st.update(activity="daydreaming", left=minutes - 1)
     elif move == "imagine":
         imagine_place(m, detail)
+        st.update(place=None, offset=0, looks=0)
         st.update(activity="somewhere in his imagination", left=minutes - 1)
     elif move == "make":
         maybe_make(m, st["reads"][-5:] or since_rebirth(m, [e for e in m["log"] if e["type"] == "read"])[-5:],
@@ -2072,6 +2171,8 @@ Reply in JSON:
 def wander(m):
     """One hour of Blip's life, then a nap if it's been a while."""
     fresh_start(m)
+    for d in darlings(m):
+        d["name"] = clean_name(d["name"])[:60] or d["name"]
     ident = m.get("identity") or {}
     if not ident.get("who") or ident.get("who", "").startswith("'") or ident.get("innate", "").startswith("["):
         refresh_identity(m)            # none yet, or a garbled one from before the fix
@@ -2712,6 +2813,8 @@ def diary(m):
             lines.append(f"- Daydreamed about {e['topic']}: {e['text'][:200]}")
         elif e["type"] == "visited":
             lines.append(f"- Went back to visit {e['name']} ({e['title']}): {e['thought']}")
+        elif e["type"] == "happening":
+            lines.append(f"- Something happened at {e['name']}: {e['text'][:200]}")
         elif e["type"] == "imagined":
             lines.append(f"- {'Made up a place in my head' if e.get('new') else 'Went back to'} {e['name']}: {e['text'][:200]}"
                          + (f" (left {e['left']} there)" if e.get("left") else ""))

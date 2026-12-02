@@ -297,6 +297,21 @@ HEAD_MOVES (daydream/visit/imagine) >= HEAD_MAX (4) of the last 8 brain moves ->
 Next (when Thomas says): step 2 games ("play": invent rules, code rolls real dice, scores/high scores persist),
 step 3 every move prompt says where he is in his world.
 
+## Home life (2026-12-02) - Thomas: "obsessive research, not funny like Pino; never built his imagined home"
+Diagnosis over 178 brain moves (Dec 1-2): go 82 + look closer 55 = 77% reading; imagine 0 (world empty); ON THIS
+DAY ~10x (same page all day; "history" interest 197); cicada still his identity; darling names saved as records
+("{'name': ...}"). Causes: he woke up ON the last Wikipedia page every hour; "go" was always first in the menu
+(small models favour the first items); the internet had no limit. Fixes (consequences + a world, no instructions):
+- He wakes up AT HOME: `make_home` (first time, imagine_place(home=True), place["home"]); session no longer reloads
+  m["current"]. Prompt "where" = his imagined spot + things there, then "Out on the internet, you're on: ..." if
+  reading. After "imagine" he's back in his world (place None).
+- `happening` at session start (60%): a random Wikipedia TITLE seeds something small and unexpected that has turned
+  up at his spot (may leave a thing) -> st["news"] shown as "Earlier this hour", log "happening", site Right now.
+- `moves_menu` is shuffled every move; "imagine" reworded concretely.
+- MAX_TRIPS_PER_SESSION (5) "go" per session, then go fizzles ("pages all blur together") and is marked stale.
+- NEWS / HACKER NEWS / ON THIS DAY blocked for FEED_GAP_HOURS (4) after a visit (memory["feed_visits"]).
+- `clean_name` fixes record-shaped darling names (also cut-off ones); existing names tidied each hour.
+
 ## Fresh starts (2026-11-19, Thomas's choice)
 Old identity material (formed under the earlier analytical sheet) kept dragging Blip back to Guerin/football
 analytics. `fresh_start(m)` runs at the start of each hour; when memory["fresh_start"] != FRESH_START it
