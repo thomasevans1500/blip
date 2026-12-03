@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  
+  <title>Cicada Cycle Simulator</title>
+  <style>
+    /* Basic styling */
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    
+    #canvas {
+      border: 1px solid black;
+    }
+    
+    button {
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Cicada Cycle Simulator</h2>
+  <p>Click to simulate the life cycle of Macrotristria lachlani!</p>
+  
+  <!-- Canvas for drawing -->
+  <canvas id="canvas" width="300" height="400"></canvas>
+  
+  <!-- Buttons for controlling the simulation -->
+  <button onclick="startSimulation()">Start</button>
+  <button onclick="nextStage()">Next Stage</button>
+  <button onclick="reset()">Reset</button>
+  
+  <script>
+    // Get canvas context
+    var ctx = document.getElementById('canvas').getContext('2d');
+    
+    // Initial cicada stage (egg)
+    var currentStage = 'egg';
+    var stages = {
+      egg: { x: 150, y: 200 },
+      nymph: { x: 100, y: 250 },
+      adult: { x: 50, y: 300 }
+    };
+    
+    // Simulation functions
+    function startSimulation() {
+      ctx.clearRect(0, 0, 300, 400);
+      drawCicada(stages[currentStage]);
+    }
+    
+    function nextStage() {
+      var currentX = stages[currentStage].x;
+      switch (currentStage) {
+        case 'egg':
+          currentStage = 'nymph';
+          break;
+        case 'nymph':
+          currentStage = 'adult';
+          break;
+        default:
+          alert('Congratulations, the cicada has reached its final stage!');
+          return;
+      }
+      
+      ctx.clearRect(0, 0, 300, 400);
+      drawCicada(stages[currentStage]);
+    }
+    
+    function reset() {
+      currentStage = 'egg';
+      ctx.clearRect(0, 0, 300, 400);
+      startSimulation();
+    }
+    
+    // Drawing functions
+    function drawCicada(stage) {
+      ctx.beginPath();
+      ctx.arc(stage.x, stage.y, 20, 0, Math.PI * 2);
+      ctx.fillStyle = 'brown';
+      ctx.fill();
+      
+      switch (currentStage) {
+        case 'egg':
+          ctx.textAlign = 'center';
+          ctx.font = '14px Arial';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('Egg', stage.x, stage.y - 10);
+          break;
+        case 'nymph':
+          ctx.beginPath();
+          ctx.arc(stage.x + 5, stage.y - 30, 15, 0, Math.PI * 2);
+          ctx.fillStyle = '#C99A3F';
+          ctx.fill();
+          ctx.textAlign = 'center';
+          ctx.font = '14px Arial';
+          ctx.textBaseline = 'top';
+          ctx.fillText('Nymph', stage.x + 5, stage.y - 30);
+          break;
+        case 'adult':
+          ctx.beginPath();
+          ctx.arc(stage.x + 10, stage.y - 50, 20, 0, Math.PI * 2);
+          ctx.fillStyle = '#666633';
+          ctx.fill();
+          ctx.textAlign = 'center';
+          ctx.font = '14px Arial';
+          ctx.textBaseline = 'top';
+          ctx.fillText('Adult', stage.x + 10, stage.y - 50);
+      }
+    }
+    
+    // Start the simulation
+    startSimulation();
+  </script>
+</body>
+</html>

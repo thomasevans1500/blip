@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  
+  <title>Macrotristria Lachlani Life Cycle Simulator</title>
+  <style>
+    /* Simple styles for the simulator */
+    canvas {
+      border: 1px solid #ccc;
+    }
+    
+    .life-cycle-stage {
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    
+    button {
+      background-color: #f0ad4e;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    
+    button:hover {
+      background-color: #f2c464;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Macrotristria Lachlani Life Cycle Simulator</h1>
+  
+  <!-- Canvas for the simulation -->
+  <canvas id="life-cycle-canvas" width="300" height="200"></canvas>
+  
+  <!-- Life cycle stages buttons -->
+  <div class="life-cycle-stage">
+    Egg Stage: 
+    <button id="egg-button">Click to lay eggs</button>
+  </div>
+  
+  <div class="life-cycle-stage">
+    Nymph Stage: 
+    <button id="nymph-button">Click for nymph stage growth</button>
+  </div>
+  
+  <div class="life-cycle-stage">
+    Adult Stage: 
+    <button id="adult-button">Cicadas emerge!</button>
+  </div>
+
+  <!-- Simulation JavaScript -->
+  <script>
+    // Get the canvas element
+    var canvas = document.getElementById('life-cycle-canvas');
+    
+    // Initialize drawing context
+    var ctx = canvas.getContext('2d');
+    
+    // Define colors for each stage
+    var eggColor = '#8BC34A';
+    var nymphColor = '#2196F3';
+    var adultColor = '#FF9800';
+    
+    // Set initial life cycle stage (egg)
+    var currentStage = 'egg';
+    
+    // Draw the current stage on canvas
+    function drawLifeCycle() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      if (currentStage === 'egg') {
+        ctx.fillStyle = eggColor;
+        ctx.fillRect(50, 50, 100, 100); // Egg shape
+        ctx.font = '24px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#fff';
+        ctx.fillText('Egg', canvas.width / 2, canvas.height / 2);
+      } else if (currentStage === 'nymph') {
+        // Nymph stage grows on the canvas
+        for (var i = 0; i < 10; i++) {
+          ctx.fillStyle = nymphColor;
+          ctx.fillRect(50 + i * 20, 150, 10, 100); // Nymphs grow in a row
+        }
+      } else if (currentStage === 'adult') {
+        // Adult cicadas fly around on the canvas
+        for (var i = 0; i < 5; i++) {
+          ctx.fillStyle = adultColor;
+          ctx.beginPath();
+          ctx.arc(150 + i * 50, 100, 20, 0, Math.PI * 2);
+          ctx.fill(); // Adult cicadas fly in a circle
+        }
+      }
+    }
+    
+    // Update life cycle stage when button clicked
+    document.getElementById('egg-button').addEventListener('click', function() {
+      currentStage = 'nymph';
+      drawLifeCycle();
+    });
+    
+    document.getElementById('nymph-button').addEventListener('click', function() {
+      currentStage = 'adult';
+      drawLifeCycle();
+    });
+    
+    document.getElementById('adult-button').addEventListener('click', function() {
+      currentStage = 'egg'; // Reset to egg stage
+      drawLifeCycle();
+    });
+  </script>
+</body>
+</html>
