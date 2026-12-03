@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  
+  <title>Macrotristria Lachlani Life Cycle Adventure!</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    
+    #game-container {
+      width: 400px;
+      height: 300px;
+      border: 1px solid black;
+      margin: auto;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+    
+    .stage-label {
+      font-size: 18px;
+      text-decoration: underline;
+    }
+    
+    button {
+      width: 50px;
+      height: 25px;
+      border-radius: 5px;
+      background-color: #ccc;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Macrotristria Lachlani Life Cycle Adventure!</h2>
+  <div id="game-container">
+    <canvas id="life-cycle" width="200" height="150"></canvas>
+    <button id="egg-button">Egg</button>
+    <button id="nymph-button">Nymph</button>
+    <button id="adult-button">Adult</button>
+  </div>
+
+  <script>
+    let currentStage = 'egg';
+    
+    document.getElementById('life-cycle').addEventListener('click', () => {
+      // Nothing to do here, but it's interactive!
+    });
+    
+    document.getElementById('egg-button').addEventListener('click', () => {
+      if (currentStage !== 'egg') {
+        currentStage = 'egg';
+        drawLifeCycle();
+      }
+    });
+    
+    document.getElementById('nymph-button').addEventListener('click', () => {
+      if (currentStage === 'adult' || currentStage === 'nymph') return;
+      
+      currentStage = 'nymph';
+      drawLifeCycle();
+    });
+    
+    document.getElementById('adult-button').addEventListener('click', () => {
+      if (currentStage !== 'egg' && currentStage !== 'nymph') return;
+      
+      currentStage = 'adult';
+      drawLifeCycle();
+    });
+    
+    function drawLifeCycle() {
+      let canvas = document.getElementById('life-cycle');
+      let ctx = canvas.getContext('2d');
+      
+      switch (currentStage) {
+        case 'egg':
+          ctx.fillStyle = '#999'; // Light gray for egg
+          ctx.fillRect(0, 0, 200, 150);
+          break;
+        
+        case 'nymph':
+          ctx.strokeStyle = '#000'; // Black outline for nymph
+          ctx.strokeRect(10, 10, 180, 130);
+          break;
+        
+        case 'adult':
+          ctx.fillStyle = '#006'; // Deep blue for adult cicada
+          ctx.fillRect(20, 40, 160, 70);
+          break;
+      }
+    }
+    
+    drawLifeCycle();
+  </script>
+</body>
+</html>
