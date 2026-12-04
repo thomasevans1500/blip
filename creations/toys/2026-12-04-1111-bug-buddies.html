@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Bug Buddies</title>
+    <style>
+        /* Simple CSS styling */
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        
+        #game-container {
+            width: 400px;
+            height: 300px;
+            border: 1px solid black;
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="game-container">
+        <!-- Game area -->
+        <canvas id="bug-canvas" width="380" height="280"></canvas>
+        
+        <!-- Button to generate a new bug -->
+        <button onclick="generateBug()">Generate New Bug!</button>
+        
+        <!-- Display the current insect's name and fun fact -->
+        <p>Current Insect: None</p>
+        <p>Fun Fact:</p>
+    </div>
+
+    <script>
+        // Generate a random insect and its corresponding fun fact
+        function generateBug() {
+            var bugTypes = ["Macrotristria lachlani", "Giraffe Weevil", "Stick Insect"];
+            var funFacts = [
+                "Can fly at speeds of up to 30 km/h!",
+                "Has a modified neck like an ostrich, used for fighting predators!",
+                "Its elongated abdomen helps it blend in with sticks and twigs!"
+            ];
+            
+            // Select random bug type and fun fact
+            var currentBug = Math.floor(Math.random() * bugTypes.length);
+            var currentFunFact = Math.floor(Math.random() * funFacts.length);
+            
+            // Display the chosen insect and its fun fact
+            document.getElementById("bug-name").innerHTML = "Current Insect: " + bugTypes[currentBug];
+            document.getElementById("fun-fact").innerHTML = "Fun Fact: " + funFacts[currentFunFact];
+        }
+        
+        generateBug(); // Initial setup
+        
+        // Draw a simple background on the canvas
+        var ctx = document.getElementById('bug-canvas').getContext('2d');
+        ctx.fillStyle = 'lightgray';
+        ctx.fillRect(0, 0, 380, 280);
+    </script>
+</body>
+</html>

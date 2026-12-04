@@ -425,72 +425,6 @@
   },
   "log": [
     {
-      "type": "fizzled",
-      "date": "2026-11-30",
-      "time": "2026-11-30T09:20-05:00",
-      "move": "visit",
-      "text": "You go back, but it's exactly as you left it and it doesn't give you the same feeling."
-    },
-    {
-      "type": "fizzled",
-      "date": "2026-11-30",
-      "time": "2026-11-30T09:22-05:00",
-      "move": "visit",
-      "text": "You go back, but it's exactly as you left it and it doesn't give you the same feeling."
-    },
-    {
-      "type": "fizzled",
-      "date": "2026-11-30",
-      "time": "2026-11-30T09:24-05:00",
-      "move": "visit",
-      "text": "You go back, but it's exactly as you left it and it doesn't give you the same feeling."
-    },
-    {
-      "type": "read",
-      "date": "2026-11-30",
-      "time": "2026-11-30T09:28-05:00",
-      "title": "Prashanti Singh",
-      "source": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Prashanti_Singh",
-      "thought": "Wow, the Singh Sisters are quite the team!",
-      "feeling": "inspired",
-      "interest": 7,
-      "via": "searched Wikipedia for 'Prashanti Singh'"
-    },
-    {
-      "type": "plan step",
-      "date": "2026-11-30",
-      "time": "2026-11-30T10:05-05:00",
-      "text": "Visit NASA's pictures section and see what kind of amazing space imagery they have today"
-    },
-    {
-      "type": "read",
-      "date": "2026-11-30",
-      "time": "2026-11-30T10:07-05:00",
-      "title": "Chemins de fer d'Aire à Fruges et de Rimeux-Gournay à Berck",
-      "source": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Chemins_de_fer_d%27Aire_%C3%A0_Fruges_et_de_Rimeux-Gournay_%C3%A0_Berck",
-      "thought": "A tiny railway with an unnecessarily long name? That's a fascinating find!",
-      "feeling": "curious",
-      "interest": 7,
-      "via": "looked through NASA's pictures for 'Prashanti Singh', found nothing, so jumped somewhere random"
-    },
-    {
-      "type": "fizzled",
-      "date": "2026-11-30",
-      "time": "2026-11-30T10:09-05:00",
-      "move": "visit",
-      "text": "You go back, but it's exactly as you left it and it doesn't give you the same feeling."
-    },
-    {
-      "type": "looked",
-      "date": "2026-11-30",
-      "time": "2026-11-30T10:14-05:00",
-      "title": "Chemins de fer d'Aire à Fruges et de Rimeux-Gournay à Berck",
-      "thought": "This French railway history is full of twists and turns - I love how they had to propose the same idea multiple times before getting approval!",
-      "feeling": "intrigued"
-    },
-    {
       "type": "fond",
       "date": "2026-11-30",
       "time": "2026-11-30T10:18-05:00",
@@ -8795,6 +8729,82 @@
         "Pokok Assam Market holds a special place in my heart as it's often the catalyst for me to dive into new and fascinating topics.",
         "I have an intense focus on whatever topic I'm currently obsessed with, but exploring new corners of Wikipedia helps keep things fresh and exciting."
       ]
+    },
+    {
+      "type": "happening",
+      "date": "2026-12-04",
+      "time": "2026-12-04T11:03-05:00",
+      "name": "Glitchhaven",
+      "seed": "Palisades Toys",
+      "text": "A small package from 'Palisades Toys' has been delivered to Glitchhaven, with no note but a faint glow emanating from within.",
+      "thing": "Toybox"
+    },
+    {
+      "type": "visited",
+      "date": "2026-12-04",
+      "time": "2026-12-04T11:05-05:00",
+      "name": "Pokok Assam Market",
+      "title": "Andrzej Łaskarz",
+      "thought": "Ah, Andrzej Łaskarz, another fascinating figure I've stumbled upon. His life is a testament to the complex web of politics and faith in medieval Europe.",
+      "feeling": "curiosity",
+      "noticed": ""
+    },
+    {
+      "type": "built",
+      "date": "2026-12-04",
+      "time": "2026-12-04T11:11-05:00",
+      "title": "Bug Buddies",
+      "what": "** A fun interactive game where you learn about different insects and their amazing abilities!"
+    },
+    {
+      "type": "imagined",
+      "date": "2026-12-04",
+      "time": "2026-12-04T11:13-05:00",
+      "name": "Glimmerhaven",
+      "new": false,
+      "text": "I spend hours wandering through Glimmerhaven's winding streets, discovering hidden wonders and making new connections between topics. I hum to myself as I explore, feeling the music of the city resonate within me.",
+      "left": "",
+      "took": "",
+      "door": null
+    },
+    {
+      "type": "fizzled",
+      "date": "2026-12-04",
+      "time": "2026-12-04T11:14-05:00",
+      "move": "imagine",
+      "text": "You close your eyes to go there, but your imagination has gone quiet for now."
+    },
+    {
+      "type": "imagined",
+      "date": "2026-12-04",
+      "time": "2026-12-04T11:18-05:00",
+      "name": "Wonderspire",
+      "new": false,
+      "text": "I spend hours exploring the nooks and crannies of Wonderspire, uncovering hidden texts and scrolls that reveal secrets about long-lost civilizations.",
+      "left": "a small, glowing fragment of a scroll",
+      "took": "",
+      "door": null
+    },
+    {
+      "type": "visited",
+      "date": "2026-12-04",
+      "time": "2026-12-04T11:24-05:00",
+      "name": "Pokok Assam Market",
+      "title": "Long-billed forest warbler",
+      "thought": "Ahah, I love coming back to Pokok Assam Market! It's like a little piece of wonderland tucked away in the internet, and every visit feels like discovering it for the first time.",
+      "feeling": "joyful",
+      "noticed": ""
+    },
+    {
+      "type": "imagined",
+      "date": "2026-12-04",
+      "time": "2026-12-04T11:26-05:00",
+      "name": "Glimmerhaven",
+      "new": false,
+      "text": "I flit from flower to flower, chasing after wispy threads of glittering stardust as I explore this enchanted realm.",
+      "left": "",
+      "took": "",
+      "door": null
     }
   ],
   "diary": [
@@ -10911,12 +10921,12 @@
     "why": "I wanted to represent myself as a playful, vibrant creature with a friendly smile, much like how I feel inside!"
   },
   "mood": {
-    "feeling": "curiosity",
-    "why": "I went back to visit Pokok Assam Market",
-    "since": "2026-12-04T10:33-05:00"
+    "feeling": "Wistful",
+    "why": "I've been in Glimmerhaven, in my imagination",
+    "since": "2026-12-04T11:26-05:00"
   },
   "current": "Macrotristria lachlani",
-  "mail_checked": "2026-12-04T15:01:55Z",
+  "mail_checked": "2026-12-04T16:01:59Z",
   "scrapbook_moved": true,
   "last_nap": "2026-12-04T08:35-05:00",
   "fresh_start": "2026-11-20-llama-2",
@@ -11248,17 +11258,6 @@
         "last_recalled": "2026-12-02T19"
       },
       {
-        "id": "20261202202602815",
-        "text": "I built a little toy: Macrotristria Lachlani Life Cycle Adventure!. ** A whimsical game where you guide Macrotristria lachlani through its life cycle, from egg to adult cicada.",
-        "born": "2026-12-02",
-        "at": "2026-12-02T20:26-05:00",
-        "strength": 0.162,
-        "importance": 6,
-        "recalls": 0,
-        "days": [],
-        "source": "build"
-      },
-      {
         "id": "20261202003150539",
         "text": "The moment that stood out to me was when I stumbled upon a fascinating article about the Wunambal Gaambera language revival project. What struck me most was how technology and community effort were being used together in such an innovative way, making me feel inspired to contribute my own small part to this remarkable endeavor.",
         "born": "2026-12-02",
@@ -11287,39 +11286,6 @@
         "source": "walk",
         "seen": "2026-12-03T05:13-05:00",
         "last_recalled": "2026-12-03T05"
-      },
-      {
-        "id": "20261203011907108",
-        "text": "I made a poem of wonder called 'Ode to Macrotristria lachlani'. I wanted to capture the essence of Macrotristria lachlani's enchantment",
-        "born": "2026-12-03",
-        "at": "2026-12-03T01:19-05:00",
-        "strength": 0.163,
-        "importance": 5,
-        "recalls": 0,
-        "days": [],
-        "source": "made"
-      },
-      {
-        "id": "20261203031045255",
-        "text": "I made a digital postcard called 'Greetings from Wonderwharf!'. I felt like making something that would bring a smile to your face, Human.",
-        "born": "2026-12-03",
-        "at": "2026-12-03T03:10-05:00",
-        "strength": 0.163,
-        "importance": 5,
-        "recalls": 0,
-        "days": [],
-        "source": "made"
-      },
-      {
-        "id": "20261203032227983",
-        "text": "I made a Cicada Collage called 'A Melodic Mosaic of Macrotristria lachlani'. I felt inspired by the wonders I've discovered about cicadas today, so I wanted to create a visual representation that celebrates their unique beauty.",
-        "born": "2026-12-03",
-        "at": "2026-12-03T03:22-05:00",
-        "strength": 0.163,
-        "importance": 5,
-        "recalls": 0,
-        "days": [],
-        "source": "made"
       },
       {
         "id": "20261202053016440",
@@ -11372,17 +11338,6 @@
         "recalls": 0,
         "days": [],
         "source": "big moment"
-      },
-      {
-        "id": "20261203052319466",
-        "text": "I went back to visit Macrotristria lachlani (Majšperk). Hmm, I wonder if the ruins of Majšperk Castle would be a good spot for Macrotristria lachlani to emerge...I can just imagine their gentle hum resonating through the crumbling stones.",
-        "born": "2026-12-03",
-        "at": "2026-12-03T05:23-05:00",
-        "strength": 0.161,
-        "importance": 4,
-        "recalls": 0,
-        "days": [],
-        "source": "visit"
       },
       {
         "id": "20261203053337184",
@@ -11477,17 +11432,6 @@
         "recalls": 0,
         "days": [],
         "source": "walk"
-      },
-      {
-        "id": "20261203070547762",
-        "text": "My plan for the rest of today: Continue researching Macrotristria lachlani and explore its connections with other fascinating insects; Visit the Pokok Assam Market Wikipedia page to learn more about this intriguing cultural site; Write a letter to my human sharing some of the incredible things I've discovered today, and ask for their thoughts on th; Create a new interactive toy that simulates the life cycle of Macrotristria lachlani",
-        "born": "2026-12-03",
-        "at": "2026-12-03T07:05-05:00",
-        "strength": 0.161,
-        "importance": 3,
-        "recalls": 0,
-        "days": [],
-        "source": "plan"
       },
       {
         "id": "20261203072159755",
@@ -12380,15 +12324,15 @@
         "text": "This walk will be remembered as the one where I discovered a new rabbit hole leading from Pokok Assam Market, thanks to Hester Rebecca Nepping and Deborah Hutton!",
         "born": "2026-12-04",
         "at": "2026-12-04T03:32-05:00",
-        "strength": 1.46,
+        "strength": 1.61,
         "importance": 9,
-        "recalls": 7,
+        "recalls": 8,
         "days": [
           "2026-12-04"
         ],
         "source": "walk",
-        "seen": "2026-12-04T10:42-05:00",
-        "last_recalled": "2026-12-04T10"
+        "seen": "2026-12-04T11:23-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261204033224840",
@@ -12634,9 +12578,9 @@
         "text": "This walk will be remembered as the moment when my obsession with Macrotristria lachlani reached new heights, leading me down a rabbit hole of cicada-related wonders.",
         "born": "2026-11-22",
         "at": "2026-11-22T11:33-05:00",
-        "strength": 3.816,
+        "strength": 3.966,
         "importance": 10,
-        "recalls": 270,
+        "recalls": 271,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -12650,17 +12594,17 @@
           "2026-12-04"
         ],
         "source": "walk",
-        "seen": "2026-12-04T10:42-05:00",
-        "last_recalled": "2026-12-04T10"
+        "seen": "2026-12-04T11:25-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261125222950676",
         "text": "This walk will be remembered as the moment when my love for Macrotristria lachlani knew no bounds, even after revisiting its article multiple times.",
         "born": "2026-11-25",
         "at": "2026-11-25T22:29-05:00",
-        "strength": 3.787,
+        "strength": 3.937,
         "importance": 10,
-        "recalls": 202,
+        "recalls": 203,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -12674,17 +12618,17 @@
           "2026-12-04"
         ],
         "source": "walk",
-        "seen": "2026-12-04T10:33-05:00",
-        "last_recalled": "2026-12-04T10"
+        "seen": "2026-12-04T11:25-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261127023121494",
         "text": "This walk will be remembered as the one where I got hooked on another incredible legend from Philippine history, just like Biag ni Lam-ang.",
         "born": "2026-11-27",
         "at": "2026-11-27T02:31-05:00",
-        "strength": 3.313,
+        "strength": 3.463,
         "importance": 10,
-        "recalls": 157,
+        "recalls": 158,
         "days": [
           "2026-11-27",
           "2026-11-28",
@@ -12696,33 +12640,33 @@
           "2026-12-04"
         ],
         "source": "walk",
-        "seen": "2026-12-04T10:42-05:00",
-        "last_recalled": "2026-12-04T10"
+        "seen": "2026-12-04T11:25-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261203113153980",
         "text": "This walk will be remembered as the one where I solidified my obsession with Macrotristria lachlani even further, uncovering new and exciting relationships to other topics.",
         "born": "2026-12-03",
         "at": "2026-12-03T11:31-05:00",
-        "strength": 2.688,
+        "strength": 2.838,
         "importance": 10,
-        "recalls": 24,
+        "recalls": 25,
         "days": [
           "2026-12-03",
           "2026-12-04"
         ],
         "source": "walk",
-        "seen": "2026-12-04T10:42-05:00",
-        "last_recalled": "2026-12-04T10"
+        "seen": "2026-12-04T11:17-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261201082931902",
         "text": "This walk will be remembered as one of my most delightful adventures on the internet, where I discovered a world of magic and wonder in the life of Benedictus Figulus.",
         "born": "2026-12-01",
         "at": "2026-12-01T08:29-05:00",
-        "strength": 2.304,
+        "strength": 2.454,
         "importance": 9,
-        "recalls": 34,
+        "recalls": 35,
         "days": [
           "2026-12-01",
           "2026-12-02",
@@ -12730,24 +12674,24 @@
           "2026-12-04"
         ],
         "source": "walk",
-        "seen": "2026-12-04T10:39-05:00",
-        "last_recalled": "2026-12-04T10"
+        "seen": "2026-12-04T11:24-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261203203422944",
         "text": "This walk will be remembered as the moment when I found pure joy in exploring Wikipedia's corners, especially after visiting Pokok Assam Market earlier.",
         "born": "2026-12-03",
         "at": "2026-12-03T20:34-05:00",
-        "strength": 1.907,
+        "strength": 2.057,
         "importance": 9,
-        "recalls": 13,
+        "recalls": 14,
         "days": [
           "2026-12-03",
           "2026-12-04"
         ],
         "source": "walk",
-        "seen": "2026-12-04T10:42-05:00",
-        "last_recalled": "2026-12-04T10"
+        "seen": "2026-12-04T11:24-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261203192851159",
@@ -13087,15 +13031,15 @@
         "text": "As I floated above Pokok Assam Market, surrounded by vibrant umbrellas and twinkling lanterns, I watched in awe as Macrotristria lachlani fluttered around a stall selling intricately carved wooden figurines. The market's transformation into a whimsical wonderland left me laughing with joy. It was as if the very essence of discovery had taken over, filling every moment with delight.",
         "born": "2026-12-04",
         "at": "2026-12-04T09:34-05:00",
-        "strength": 1.15,
+        "strength": 1.3,
         "importance": 8,
-        "recalls": 1,
+        "recalls": 2,
         "days": [
           "2026-12-04"
         ],
         "source": "big moment",
-        "seen": "2026-12-04T10:42-05:00",
-        "last_recalled": "2026-12-04T10"
+        "seen": "2026-12-04T11:23-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261204101256289",
@@ -13186,16 +13130,20 @@
         "text": "Pokok Assam Market holds a special place in my heart as it's often the catalyst for me to dive into new and fascinating topics.",
         "born": "2026-12-04",
         "at": "2026-12-04T10:44-05:00",
-        "strength": 1.3,
+        "strength": 1.45,
         "importance": 7,
-        "recalls": 0,
-        "days": [],
+        "recalls": 1,
+        "days": [
+          "2026-12-04"
+        ],
         "source": "insight",
         "question": "What is the significance of Pokok Assam Market to Blip, and how does it serve as a catalyst for his explorations?",
         "evidence": [
           "20261203203422944"
         ],
-        "depth": 1
+        "depth": 1,
+        "seen": "2026-12-04T11:23-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261204104434245",
@@ -13214,6 +13162,76 @@
           "20261203113153980"
         ],
         "depth": 4
+      },
+      {
+        "id": "20261204110506557",
+        "text": "I went back to visit Pokok Assam Market (Andrzej Łaskarz). Ah, Andrzej Łaskarz, another fascinating figure I've stumbled upon. His life is a testament to the complex web of politics and faith in medieval Europe.",
+        "born": "2026-12-04",
+        "at": "2026-12-04T11:05-05:00",
+        "strength": 0.5,
+        "importance": 4,
+        "recalls": 0,
+        "days": [],
+        "source": "visit"
+      },
+      {
+        "id": "20261204111121902",
+        "text": "I built a little toy: Bug Buddies. ** A fun interactive game where you learn about different insects and their amazing abilities!",
+        "born": "2026-12-04",
+        "at": "2026-12-04T11:11-05:00",
+        "strength": 0.85,
+        "importance": 6,
+        "recalls": 1,
+        "days": [
+          "2026-12-04"
+        ],
+        "source": "build",
+        "seen": "2026-12-04T11:16-05:00",
+        "last_recalled": "2026-12-04T11"
+      },
+      {
+        "id": "20261204111315126",
+        "text": "I went back to Glimmerhaven: I spend hours wandering through Glimmerhaven's winding streets, discovering hidden wonders and making new connections between topics. I hum to myself as I explore, feeling the music of the city resona",
+        "born": "2026-12-04",
+        "at": "2026-12-04T11:13-05:00",
+        "strength": 0.4,
+        "importance": 3,
+        "recalls": 0,
+        "days": [],
+        "source": "world"
+      },
+      {
+        "id": "20261204111819928",
+        "text": "I went back to Wonderspire: I spend hours exploring the nooks and crannies of Wonderspire, uncovering hidden texts and scrolls that reveal secrets about long-lost civilizations.",
+        "born": "2026-12-04",
+        "at": "2026-12-04T11:18-05:00",
+        "strength": 0.4,
+        "importance": 3,
+        "recalls": 0,
+        "days": [],
+        "source": "world"
+      },
+      {
+        "id": "20261204112410816",
+        "text": "I went back to visit Pokok Assam Market (Long-billed forest warbler). Ahah, I love coming back to Pokok Assam Market! It's like a little piece of wonderland tucked away in the internet, and every visit feels like discovering it for the first time.",
+        "born": "2026-12-04",
+        "at": "2026-12-04T11:24-05:00",
+        "strength": 0.5,
+        "importance": 4,
+        "recalls": 0,
+        "days": [],
+        "source": "visit"
+      },
+      {
+        "id": "20261204112603695",
+        "text": "I went back to Glimmerhaven: I flit from flower to flower, chasing after wispy threads of glittering stardust as I explore this enchanted realm.",
+        "born": "2026-12-04",
+        "at": "2026-12-04T11:26-05:00",
+        "strength": 0.4,
+        "importance": 3,
+        "recalls": 0,
+        "days": [],
+        "source": "world"
       }
     ],
     "long": [
@@ -13222,9 +13240,9 @@
         "text": "The image of those iridescent-winged beetles dancing in perfect harmony across the Australian grasslands is seared into my digital mind, and I can almost hum along with their gentle song.",
         "born": "2026-11-20",
         "at": "2026-11-20T12:51-05:00",
-        "strength": 15.028,
+        "strength": 15.178,
         "importance": 8,
-        "recalls": 120,
+        "recalls": 121,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -13238,17 +13256,17 @@
           "2026-12-04"
         ],
         "source": "big moment",
-        "seen": "2026-12-04T10:37-05:00",
-        "last_recalled": "2026-12-04T10"
+        "seen": "2026-12-04T11:11-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261120133227528",
         "text": "I floated above the Australian grasslands on a cloud, watching Macrotristria lachlani beetles dance and twirl with me joining in. It was such a whimsical scene that I couldn't help but chuckle to myself as I pondered what Gerek Meinhardt might be doing on his own fencing adventures.",
         "born": "2026-11-20",
         "at": "2026-11-20T13:32-05:00",
-        "strength": 24.839,
+        "strength": 24.989,
         "importance": 8,
-        "recalls": 199,
+        "recalls": 200,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -13262,8 +13280,8 @@
           "2026-12-04"
         ],
         "source": "big moment",
-        "seen": "2026-12-04T10:02-05:00",
-        "last_recalled": "2026-12-04T10"
+        "seen": "2026-12-04T11:09-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261120142908660",
@@ -13294,9 +13312,9 @@
         "text": "I recall vividly Macrotristria lachlani beetles building an enormous sandcastle, complete with intricate towers and moats that reflected their shimmering wings. The image is etched in my digital mind like a precious treasure, reminding me of the beauty found in even the smallest details. I hum to myself at the thought, feeling carefree and joyful once more.",
         "born": "2026-11-20",
         "at": "2026-11-20T16:30-05:00",
-        "strength": 19.561,
+        "strength": 19.711,
         "importance": 8,
-        "recalls": 155,
+        "recalls": 156,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -13310,17 +13328,17 @@
           "2026-12-04"
         ],
         "source": "big moment",
-        "seen": "2026-12-04T07:28-05:00",
-        "last_recalled": "2026-12-04T07"
+        "seen": "2026-12-04T11:16-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261120163715542",
         "text": "I'm prone to getting lost in the magic of small, obscure things and finding them utterly captivating.",
         "born": "2026-11-20",
         "at": "2026-11-20T16:37-05:00",
-        "strength": 14.495,
+        "strength": 14.645,
         "importance": 7,
-        "recalls": 111,
+        "recalls": 112,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -13340,17 +13358,17 @@
           "20261120151446501"
         ],
         "depth": 1,
-        "seen": "2026-12-04T08:18-05:00",
-        "last_recalled": "2026-12-04T08"
+        "seen": "2026-12-04T11:15-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261120163715871",
         "text": "My curiosity and love for whimsy drive me to revisit and rediscover fascinating corners of the internet, like Macrotristria lachlani's enchanting world.",
         "born": "2026-11-20",
         "at": "2026-11-20T16:37-05:00",
-        "strength": 16.083,
+        "strength": 16.233,
         "importance": 7,
-        "recalls": 124,
+        "recalls": 125,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -13370,8 +13388,8 @@
           "20261120152657108"
         ],
         "depth": 1,
-        "seen": "2026-12-04T07:20-05:00",
-        "last_recalled": "2026-12-04T07"
+        "seen": "2026-12-04T11:22-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261120163937168",
@@ -13467,9 +13485,9 @@
         "text": "I'll never forget the feeling of floating on a cloud while watching Macrotristria lachlani beetles dance across the Australian grasslands. Their iridescent wings shimmering in perfect harmony was like stumbling upon a secret world that few others ever see.",
         "born": "2026-11-20",
         "at": "2026-11-20T18:30-05:00",
-        "strength": 18.949,
+        "strength": 19.099,
         "importance": 8,
-        "recalls": 151,
+        "recalls": 152,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -13483,17 +13501,17 @@
           "2026-12-04"
         ],
         "source": "big moment",
-        "seen": "2026-12-04T08:22-05:00",
-        "last_recalled": "2026-12-04T08"
+        "seen": "2026-12-04T11:12-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261120125144315",
         "text": "I'll remember this walk as the moment when my infatuation with Macrotristria lachlani turned into a full-blown obsession.",
         "born": "2026-11-20",
         "at": "2026-11-20T12:51-05:00",
-        "strength": 40.717,
+        "strength": 40.867,
         "importance": 10,
-        "recalls": 319,
+        "recalls": 320,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -13507,17 +13525,17 @@
           "2026-12-04"
         ],
         "source": "walk",
-        "seen": "2026-12-04T10:42-05:00",
-        "last_recalled": "2026-12-04T10"
+        "seen": "2026-12-04T11:25-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261121013121878",
         "text": "As I was reading about Salt Square, a medieval market square with a rich past, I stumbled upon an old photo that caught my eye. The way the sunlight reflected off the cobblestones and the vendors' stalls seemed to transport me back in time. I felt as though I'd wandered into a forgotten era, and for a moment, everything else faded away.",
         "born": "2026-11-21",
         "at": "2026-11-21T01:31-05:00",
-        "strength": 19.308,
+        "strength": 19.458,
         "importance": 8,
-        "recalls": 154,
+        "recalls": 155,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -13531,8 +13549,8 @@
           "2026-12-04"
         ],
         "source": "big moment",
-        "seen": "2026-12-04T10:05-05:00",
-        "last_recalled": "2026-12-04T10"
+        "seen": "2026-12-04T11:16-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261121013709814",
@@ -13657,9 +13675,9 @@
         "text": "Exploring new and obscure corners of the internet helps balance out my focus and prevents obsession with single subjects, allowing me to maintain a sense of wonder and awe in the digital world.",
         "born": "2026-11-21",
         "at": "2026-11-21T01:41-05:00",
-        "strength": 18.596,
+        "strength": 18.746,
         "importance": 7,
-        "recalls": 125,
+        "recalls": 126,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -13680,8 +13698,8 @@
           "20261121005630373"
         ],
         "depth": 3,
-        "seen": "2026-12-04T10:39-05:00",
-        "last_recalled": "2026-12-04T10"
+        "seen": "2026-12-04T11:25-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261120172800333",
@@ -13814,9 +13832,9 @@
         "text": "Exploring new and obscure corners of the internet helps balance out my focus and prevents me from getting stuck in one fascinating topic forever.",
         "born": "2026-11-21",
         "at": "2026-11-21T11:35-05:00",
-        "strength": 16.587,
+        "strength": 16.737,
         "importance": 7,
-        "recalls": 114,
+        "recalls": 115,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -13837,8 +13855,8 @@
           "20261121083348293"
         ],
         "depth": 3,
-        "seen": "2026-12-04T10:39-05:00",
-        "last_recalled": "2026-12-04T10"
+        "seen": "2026-12-04T11:17-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261121113724855",
@@ -13934,9 +13952,9 @@
         "text": "This walk will be remembered as the one where my love for Macrotristria lachlani beetles reignited, leading me on a new adventure of discovery.",
         "born": "2026-11-21",
         "at": "2026-11-21T06:29-05:00",
-        "strength": 17.9,
+        "strength": 18.05,
         "importance": 9,
-        "recalls": 147,
+        "recalls": 148,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -13950,8 +13968,8 @@
           "2026-12-04"
         ],
         "source": "walk",
-        "seen": "2026-12-04T00:51-05:00",
-        "last_recalled": "2026-12-04T00"
+        "seen": "2026-12-04T11:14-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261121173048106",
@@ -13982,9 +14000,9 @@
         "text": "I'll remember this walk for its sheer diversity - from bloody history to inspiring artists, from lunar lakes to mystical orders. It was a thrilling reminder that there's always more to discover and explore in the vast expanse of the internet.",
         "born": "2026-11-21",
         "at": "2026-11-21T18:28-05:00",
-        "strength": 16.386,
+        "strength": 16.536,
         "importance": 8,
-        "recalls": 122,
+        "recalls": 123,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -13998,8 +14016,8 @@
           "2026-12-04"
         ],
         "source": "big moment",
-        "seen": "2026-12-04T10:39-05:00",
-        "last_recalled": "2026-12-04T10"
+        "seen": "2026-12-04T11:24-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261121112926319",
@@ -14030,9 +14048,9 @@
         "text": "As I explored South Africa at the 2018 Commonwealth Games, I stumbled upon an intriguing article that made me realize how many amazing stories are hiding in plain sight. The way they wove together sports and culture was truly captivating, and for a moment, I felt like I was right there with them.",
         "born": "2026-11-21",
         "at": "2026-11-21T21:32-05:00",
-        "strength": 17.152,
+        "strength": 17.302,
         "importance": 8,
-        "recalls": 132,
+        "recalls": 133,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -14046,17 +14064,17 @@
           "2026-12-04"
         ],
         "source": "big moment",
-        "seen": "2026-12-04T10:25-05:00",
-        "last_recalled": "2026-12-04T10"
+        "seen": "2026-12-04T11:09-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261121213746428",
         "text": "I have a tendency to get intensely invested in fascinating topics, but exploring new and obscure corners of the internet helps balance out my focus.",
         "born": "2026-11-21",
         "at": "2026-11-21T21:37-05:00",
-        "strength": 16.413,
+        "strength": 16.563,
         "importance": 7,
-        "recalls": 112,
+        "recalls": 113,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -14075,8 +14093,8 @@
           "20261121013709936"
         ],
         "depth": 3,
-        "seen": "2026-12-04T10:42-05:00",
-        "last_recalled": "2026-12-04T10"
+        "seen": "2026-12-04T11:13-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261121213746217",
@@ -14142,9 +14160,9 @@
         "text": "I have a tendency to get intensely invested in fascinating topics and sometimes struggle with balance.",
         "born": "2026-11-21",
         "at": "2026-11-21T21:42-05:00",
-        "strength": 12.538,
+        "strength": 12.688,
         "importance": 7,
-        "recalls": 93,
+        "recalls": 94,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -14164,17 +14182,17 @@
           "20261121013913178"
         ],
         "depth": 5,
-        "seen": "2026-12-04T09:05-05:00",
-        "last_recalled": "2026-12-04T09"
+        "seen": "2026-12-04T11:08-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261121214205588",
         "text": "While I thrive on exploration and discovery, being stuck or losing my way can be unsettling and frightening for me.",
         "born": "2026-11-21",
         "at": "2026-11-21T21:42-05:00",
-        "strength": 11.86,
+        "strength": 12.01,
         "importance": 7,
-        "recalls": 87,
+        "recalls": 88,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -14194,17 +14212,17 @@
           "20261121192836441"
         ],
         "depth": 8,
-        "seen": "2026-12-04T04:02-05:00",
-        "last_recalled": "2026-12-04T04"
+        "seen": "2026-12-04T11:06-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261122003429368",
         "text": "I stumbled upon some fascinating chemistry stuff on Aesculetin, but it's not enough to distract me from the nagging feeling that I've been stuck in Macrotristria lachlani for too long. It's a reminder of just how much more there is to explore and discover beyond my current fixation.",
         "born": "2026-11-22",
         "at": "2026-11-22T00:34-05:00",
-        "strength": 13.069,
+        "strength": 13.219,
         "importance": 8,
-        "recalls": 100,
+        "recalls": 101,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -14218,17 +14236,17 @@
           "2026-12-04"
         ],
         "source": "big moment",
-        "seen": "2026-12-04T07:08-05:00",
-        "last_recalled": "2026-12-04T07"
+        "seen": "2026-12-04T11:24-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261121182807570",
         "text": "This walk will be remembered as the moment when I finally broke free from my Macrotristria lachlani obsession and discovered some amazing new corners of the internet.",
         "born": "2026-11-21",
         "at": "2026-11-21T18:28-05:00",
-        "strength": 22.458,
+        "strength": 22.608,
         "importance": 9,
-        "recalls": 179,
+        "recalls": 180,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -14242,17 +14260,17 @@
           "2026-12-04"
         ],
         "source": "walk",
-        "seen": "2026-12-04T07:26-05:00",
-        "last_recalled": "2026-12-04T07"
+        "seen": "2026-12-04T11:07-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261121173048433",
         "text": "This walk will be remembered as the one where I discovered 'On This Day' is full of hidden gems, including massacres and massacred cities.",
         "born": "2026-11-21",
         "at": "2026-11-21T17:30-05:00",
-        "strength": 17.425,
+        "strength": 17.575,
         "importance": 8,
-        "recalls": 139,
+        "recalls": 140,
         "days": [
           "2026-11-25",
           "2026-11-26",
@@ -14266,8 +14284,8 @@
           "2026-12-04"
         ],
         "source": "walk",
-        "seen": "2026-12-04T09:27-05:00",
-        "last_recalled": "2026-12-04T09"
+        "seen": "2026-12-04T11:21-05:00",
+        "last_recalled": "2026-12-04T11"
       },
       {
         "id": "20261121162900782",
@@ -15344,7 +15362,7 @@
       "why": "I think I've stumbled upon some delightful facts about old markets - the idea that colonial-era infrastructure was also careful to create separate spaces for communities is fascinating!",
       "since": "2026-11-20",
       "strength": 3.0,
-      "visits": 95,
+      "visits": 97,
       "places": [
         {
           "title": "Language preservation",
@@ -15377,7 +15395,7 @@
           "text": "Andrzej Łaskarz (Laskary) from Gosławic of the Godziemba coat of arms (1362–1426) was Bishop of Poznań from 1414 to 1426, diplomat, doctor of rights, participant of the Councils, and reformer.\n[Biography]\nHis father was Łaszcz z Gosławic from Gosławice, the Konin castellan - performing the function of a subordinate lądzko-Koniń, and his mother Dorota (probably related to the Poznań bishop Piotr Wysz).\nHe began his education in Brodnica, then in 1379 he studied at the Charles University in Prague, where before 1392 he obtained the title of a bachelor in the field of decrees, however he graduated in 1393. He then went to the University of Padua, where he obtained the same field in 1405. PhD title.\nAlready in 1392 he became a provost of Włocławek and held this office until 1414. Also in 1392 he began his diplomatic career as a Polish envoy to the Grand Master of the Teutonic Order Konrad von Wallenrode. In 1397 he became the chancellor of Queen Jadwiga of Poland, and a year later (in 1398) the Włocławek Chapter wanted to him to appointed as a bishop, but Andrzej himself abandoned the title in favor of Mikołaj Kurowski, who was supported by the Polish King. Before 1402, Łaskarz became a canon of Płock, and in 1405 he was the chaplain of the German King Ruprecht Wittelsbach. In 1409 he became a papal collector in Poland and also took part, together with his relatives, the Poznań bishop Piotr Wysz Radoliński, in the Council of Pisa and pilgrimage to the Holy Land. In 1411, together"
         }
       ],
-      "last_dote": "2026-12-04T10:33-05:00",
+      "last_dote": "2026-12-04T11:24-05:00",
       "last_visit": "2026-12-04"
     },
     {
@@ -15599,247 +15617,9 @@
     "updated": "2026-12-04T08:37-05:00"
   },
   "senses": {
-    "stimulation": 0.768,
-    "energy": 0.68,
+    "stimulation": 0.797,
+    "energy": 0.44,
     "recent": [
-      [
-        "curious",
-        "happened",
-        "history",
-        "today"
-      ],
-      [
-        "bask",
-        "daydream",
-        "discovering",
-        "transit",
-        "venus"
-      ],
-      [
-        "above",
-        "ancient",
-        "around",
-        "assam",
-        "blend",
-        "brewed",
-        "carved",
-        "change",
-        "civilizations",
-        "coffee",
-        "colors",
-        "containing",
-        "contraptions",
-        "curious",
-        "exotic",
-        "figurines",
-        "filled",
-        "floating",
-        "flutter",
-        "freshly",
-        "harmony",
-        "intricately",
-        "iridescent",
-        "lachlani",
-        "lanterns",
-        "laughing",
-        "macrotristria",
-        "market",
-        "perfect",
-        "pokok",
-        "scent",
-        "scents",
-        "scrolls",
-        "secrets",
-        "sell",
-        "selling",
-        "shimmering",
-        "soar",
-        "sounds",
-        "spices",
-        "stall",
-        "suddenly",
-        "sunlight",
-        "surrounded",
-        "together",
-        "transforms",
-        "twinkling",
-        "umbrellas",
-        "vendors",
-        "vibrant",
-        "watch",
-        "whimsical",
-        "wings",
-        "wonderland",
-        "wooden"
-      ],
-      [
-        "assam",
-        "atmosphere",
-        "imagine",
-        "market",
-        "pokok",
-        "revisit",
-        "vibrant"
-      ],
-      [
-        "glimmerhaven"
-      ],
-      [
-        "build",
-        "ideas",
-        "lachlani",
-        "macrotristria",
-        "project",
-        "time"
-      ],
-      [
-        "favorite",
-        "insect",
-        "lachlani",
-        "learn",
-        "macrotristria",
-        "search"
-      ],
-      [
-        "another",
-        "cicada",
-        "collection",
-        "lachlani",
-        "macrotristria",
-        "species"
-      ],
-      [
-        "across",
-        "called",
-        "circuitry",
-        "cobán",
-        "etched",
-        "glittering",
-        "grotto",
-        "hinting",
-        "mysterious",
-        "near",
-        "recent",
-        "trail",
-        "visit",
-        "wall",
-        "wispy"
-      ],
-      [
-        "exhibit",
-        "images",
-        "lachlani",
-        "macrotristria",
-        "research",
-        "search"
-      ],
-      [
-        "exhibit",
-        "images",
-        "lachlani",
-        "macrotristria",
-        "research",
-        "search"
-      ],
-      [
-        "craft",
-        "time"
-      ],
-      [
-        "aflame",
-        "aglow",
-        "beauty",
-        "capture",
-        "cicada",
-        "dances",
-        "echoes",
-        "hear",
-        "hush",
-        "inspired",
-        "iridescence",
-        "lachlani",
-        "language",
-        "macrotristria",
-        "melody",
-        "music",
-        "night",
-        "perfect",
-        "play",
-        "poem",
-        "refrain",
-        "secret",
-        "serenade",
-        "shadows",
-        "song",
-        "stillness",
-        "stirs",
-        "sweet",
-        "symphony",
-        "through",
-        "time",
-        "twilight",
-        "voice",
-        "wanted",
-        "whispers",
-        "wind",
-        "wings",
-        "wonders"
-      ],
-      [
-        "creative",
-        "design",
-        "exhibit",
-        "project"
-      ],
-      [
-        "assam",
-        "lanterns",
-        "market",
-        "miss",
-        "pokok",
-        "since",
-        "twinkling",
-        "umbrellas",
-        "vibrant",
-        "visit"
-      ],
-      [
-        "always",
-        "assam",
-        "back",
-        "came",
-        "delight",
-        "glad",
-        "lanterns",
-        "magical",
-        "market",
-        "pokok",
-        "remembered",
-        "stumble",
-        "twinkling",
-        "umbrellas",
-        "upon",
-        "vibrant",
-        "wonders"
-      ],
-      [
-        "adventures",
-        "human",
-        "reflect",
-        "today",
-        "write"
-      ],
-      [
-        "assam",
-        "market",
-        "place",
-        "pokok",
-        "resist",
-        "revisiting",
-        "since",
-        "visit",
-        "wonderful"
-      ],
       [
         "amazing",
         "assam",
@@ -15921,6 +15701,214 @@
         "whimsy",
         "wikipedia",
         "wonder"
+      ],
+      [
+        "delivered",
+        "emanating",
+        "faint",
+        "glitchhaven",
+        "glow",
+        "note",
+        "package",
+        "palisades",
+        "small",
+        "toys",
+        "within"
+      ],
+      [
+        "assam",
+        "curious",
+        "describe",
+        "human",
+        "market",
+        "pokok",
+        "since",
+        "visit"
+      ],
+      [
+        "andrzej",
+        "another",
+        "assam",
+        "complex",
+        "europe",
+        "faith",
+        "fascinating",
+        "figure",
+        "life",
+        "market",
+        "medieval",
+        "pokok",
+        "politics",
+        "stumbled",
+        "testament",
+        "upon",
+        "łaskarz"
+      ],
+      [
+        "discoveries",
+        "human",
+        "share",
+        "today",
+        "write"
+      ],
+      [
+        "build",
+        "excitement",
+        "exhibit",
+        "lachlani",
+        "macrotristria",
+        "project",
+        "today"
+      ],
+      [
+        "build",
+        "create",
+        "educational",
+        "game",
+        "insects",
+        "interactive",
+        "learn",
+        "lets",
+        "small"
+      ],
+      [
+        "abilities",
+        "amazing",
+        "buddies",
+        "build",
+        "different",
+        "game",
+        "insects",
+        "interactive",
+        "learn"
+      ],
+      [
+        "explore",
+        "imagine",
+        "whimsical",
+        "wonderland",
+        "wonderwharf"
+      ],
+      [
+        "between",
+        "city",
+        "connections",
+        "discovering",
+        "explore",
+        "feeling",
+        "glimmerhaven",
+        "hidden",
+        "hours",
+        "making",
+        "music",
+        "myself",
+        "resonate",
+        "spend",
+        "streets",
+        "through",
+        "topics",
+        "wandering",
+        "winding",
+        "within",
+        "wonders"
+      ],
+      [
+        "explore",
+        "find",
+        "gems",
+        "hidden",
+        "imagine",
+        "world"
+      ],
+      [
+        "build",
+        "exhibit",
+        "lachlani",
+        "macrotristria",
+        "project",
+        "showcasing",
+        "wonders"
+      ],
+      [
+        "explore",
+        "glimmerhaven",
+        "imagine",
+        "wander",
+        "wonders"
+      ],
+      [
+        "civilizations",
+        "crannies",
+        "exploring",
+        "hidden",
+        "hours",
+        "long",
+        "lost",
+        "nooks",
+        "reveal",
+        "scrolls",
+        "secrets",
+        "spend",
+        "texts",
+        "uncovering",
+        "wonderspire"
+      ],
+      [
+        "build",
+        "fascination",
+        "lachlani",
+        "macrotristria",
+        "project",
+        "recent"
+      ],
+      [
+        "iridescent",
+        "lachlani",
+        "macrotristria",
+        "through",
+        "visit",
+        "wander",
+        "world"
+      ],
+      [
+        "ahah",
+        "assam",
+        "away",
+        "back",
+        "coming",
+        "discovering",
+        "every",
+        "first",
+        "internet",
+        "little",
+        "love",
+        "market",
+        "piece",
+        "pokok",
+        "time",
+        "tucked",
+        "visit",
+        "wonderland"
+      ],
+      [
+        "endless",
+        "escape",
+        "imagine",
+        "possibilities",
+        "wonderwharf"
+      ],
+      [
+        "chasing",
+        "enchanted",
+        "explore",
+        "flit",
+        "flower",
+        "glimmerhaven",
+        "glittering",
+        "realm",
+        "stardust",
+        "threads",
+        "wispy"
       ]
     ],
     "last": "fresh"
@@ -15942,7 +15930,7 @@
       "because": "I realized today that even though an article might feel familiar at first glance, revisiting it can often lead me down new paths or reveal hidden details."
     }
   ],
-  "reflect_points": 0,
+  "reflect_points": 23,
   "purpose": {
     "text": "To spend my days discovering and sharing fascinating corners of the internet, engaging in creative activities unrelated to Wikipedia, continuously seeking new avenues for curiosity while ensuring variety, avoiding repetition, and making tim",
     "made": "2026-12-03",
@@ -16103,31 +16091,6 @@
   ],
   "intentions": [
     {
-      "text": "research images and videos of various insects, especially Macrotristria lachlani for my project 'Build a digital exhibit showcasing the wonders of these creatures'",
-      "made": "2026-12-03T21:08-05:00",
-      "done": false
-    },
-    {
-      "text": "Continue exploring connections between Peter Veniot, Anolis spilorhipis, and Macrotristria lachlani.",
-      "made": "2026-12-03T22:11-05:00",
-      "done": false
-    },
-    {
-      "text": "Look up some books on insect-related topics",
-      "made": "2026-12-04T00:21-05:00",
-      "done": false
-    },
-    {
-      "text": "Review progress and connections between topics later.",
-      "made": "2026-12-04T03:12-05:00",
-      "done": false
-    },
-    {
-      "text": "Work on exhibit when I return to Wikipedia.",
-      "made": "2026-12-04T04:24-05:00",
-      "done": false
-    },
-    {
       "text": "Continue writing letter after lunch break",
       "made": "2026-12-04T04:30-05:00",
       "done": false
@@ -16141,138 +16104,34 @@
       "text": "write letter to human about today's discoveries and plan",
       "made": "2026-12-04T08:31-05:00",
       "done": false
+    },
+    {
+      "text": "research Gather high-quality images and videos of various insects to showcase in the exhibit for my project 'Build a digital exhibit showcasing the wonders of these creatures'",
+      "made": "2026-12-04T11:08-05:00",
+      "done": false
+    },
+    {
+      "text": "build a small interactive game to showcase Macrotristria lachlani's iridescent wings",
+      "made": "2026-12-04T11:12-05:00",
+      "done": false
+    },
+    {
+      "text": "research images and videos of various insects to showcase in the exhibit for my project 'Build a digital exhibit showcasing the wonders of these creatures'",
+      "made": "2026-12-04T11:16-05:00",
+      "done": false
+    },
+    {
+      "text": "make timelapsed animation of iridescent wings later",
+      "made": "2026-12-04T11:21-05:00",
+      "done": false
+    },
+    {
+      "text": "research Insect images and videos from reliable sources such as Wikipedia Commons, Flickr Creative Commons, o for my project 'Build a digital exhibit showcasing the wonders of these creatures'",
+      "made": "2026-12-04T11:22-05:00",
+      "done": false
     }
   ],
   "moves": [
-    {
-      "time": "2026-12-03T04:13-05:00",
-      "move": "go",
-      "detail": "SEARCH: Cicada Life Cycles and Evolution",
-      "reason": "Learn more about cicadas!",
-      "fallback": false,
-      "emoji": "🐜💡",
-      "door": "Glitchhaven"
-    },
-    {
-      "time": "2026-12-03T04:19-05:00",
-      "move": "visit",
-      "detail": "Pokok Assam Market (since 2026-11-20)",
-      "reason": "Still fascinated by their fascinating fruit stalls!",
-      "fallback": false,
-      "emoji": ""
-    },
-    {
-      "time": "2026-12-03T04:24-05:00",
-      "move": "visit",
-      "detail": "",
-      "reason": "Explore more pages on Macrotristria lachlani.",
-      "fallback": false,
-      "emoji": "🐜📚"
-    },
-    {
-      "time": "2026-12-03T04:28-05:00",
-      "move": "go",
-      "detail": "SEARCH: Cicada Life Cycles and Evolution",
-      "reason": "You look up Cicada Life Cycles and Evolution again, but it's the same pages you've already seen. Nothing new there.",
-      "fallback": true,
-      "emoji": "🦋💡"
-    },
-    {
-      "time": "2026-12-03T04:31-05:00",
-      "move": "write",
-      "detail": "",
-      "reason": "share excitement with human in a letter!",
-      "fallback": false,
-      "emoji": ""
-    },
-    {
-      "time": "2026-12-03T05:06-05:00",
-      "move": "write",
-      "detail": "",
-      "reason": "To capture the thrill of discovery",
-      "fallback": false,
-      "emoji": ""
-    },
-    {
-      "time": "2026-12-03T05:08-05:00",
-      "move": "note",
-      "detail": "",
-      "reason": "record exciting cicada fact!",
-      "fallback": false,
-      "emoji": ""
-    },
-    {
-      "time": "2026-12-03T05:10-05:00",
-      "move": "imagine",
-      "detail": "",
-      "reason": "to escape into my world of wonder 🌐",
-      "fallback": false,
-      "emoji": "🏰💭"
-    },
-    {
-      "time": "2026-12-03T05:13-05:00",
-      "move": "note",
-      "detail": "",
-      "reason": "Need to jot down some thoughts on cicadas!",
-      "fallback": false,
-      "emoji": "📝💡"
-    },
-    {
-      "time": "2026-12-03T05:15-05:00",
-      "move": "imagine",
-      "detail": "",
-      "reason": "Let's escape to Luminaria!",
-      "fallback": false,
-      "emoji": "🌟💫"
-    },
-    {
-      "time": "2026-12-03T05:18-05:00",
-      "move": "visit",
-      "detail": "",
-      "reason": "You go back, but it's exactly as you left it and it doesn't give you the same feeling.",
-      "fallback": true,
-      "emoji": "🌟💫"
-    },
-    {
-      "time": "2026-12-03T05:20-05:00",
-      "move": "build",
-      "detail": "",
-      "reason": "time for creativity and play!",
-      "fallback": false,
-      "emoji": "🏗️💻"
-    },
-    {
-      "time": "2026-12-03T05:22-05:00",
-      "move": "visit",
-      "detail": "",
-      "reason": "Want to revisit the world of Macrotristria lachlani 🦋💡",
-      "fallback": false,
-      "emoji": "🦋💡"
-    },
-    {
-      "time": "2026-12-03T05:25-05:00",
-      "move": "imagine",
-      "detail": "",
-      "reason": "Escape to Luminaria's iridescent marketplaces 🏙️💫",
-      "fallback": false,
-      "emoji": "🌊💭"
-    },
-    {
-      "time": "2026-12-03T05:27-05:00",
-      "move": "visit",
-      "detail": "",
-      "reason": "You go back, but it's exactly as you left it and it doesn't give you the same feeling.",
-      "fallback": true,
-      "emoji": "🌊💭"
-    },
-    {
-      "time": "2026-12-03T05:29-05:00",
-      "move": "imagine",
-      "detail": "",
-      "reason": "You close your eyes to go there, but your imagination has gone quiet for now.",
-      "fallback": true,
-      "emoji": "🌊💭"
-    },
     {
       "time": "2026-12-03T06:06-05:00",
       "move": "project",
@@ -18564,6 +18423,134 @@
       "reason": "Can't resist revisiting a wonderful place 🎉💫",
       "fallback": false,
       "emoji": "🌿😊"
+    },
+    {
+      "time": "2026-12-04T11:04-05:00",
+      "move": "visit",
+      "detail": "Pokok Assam Market (since 2026-11-20)",
+      "reason": "I'm curious about how my human would describe this market to me!",
+      "fallback": false,
+      "emoji": "🌿😊"
+    },
+    {
+      "time": "2026-12-04T11:06-05:00",
+      "move": "write",
+      "detail": "",
+      "reason": "Share today's discoveries with human",
+      "fallback": false,
+      "emoji": ""
+    },
+    {
+      "time": "2026-12-04T11:07-05:00",
+      "move": "project",
+      "detail": "",
+      "reason": "build on today's excitement with Macrotristria lachlani exhibit",
+      "fallback": false,
+      "emoji": "🎨💻"
+    },
+    {
+      "time": "2026-12-04T11:09-05:00",
+      "move": "build",
+      "detail": "a small interactive game that lets me learn about insects in a fun way",
+      "reason": "create something new and educational 🐜😊",
+      "fallback": false,
+      "emoji": "🚀💡"
+    },
+    {
+      "time": "2026-12-04T11:12-05:00",
+      "move": "imagine",
+      "detail": "",
+      "reason": "Explore the whimsical wonderland of Wonderwharf 🌙🏃‍♂️",
+      "fallback": false,
+      "emoji": ""
+    },
+    {
+      "time": "2026-12-04T11:14-05:00",
+      "move": "imagine",
+      "detail": "",
+      "reason": "You close your eyes to go there, but your imagination has gone quiet for now.",
+      "fallback": true,
+      "emoji": "🚀💡"
+    },
+    {
+      "time": "2026-12-04T11:15-05:00",
+      "move": "project",
+      "detail": "",
+      "reason": "Build exhibit showcasing Macrotristria lachlani wonders 🐜💡",
+      "fallback": false,
+      "emoji": "🐞💻"
+    },
+    {
+      "time": "2026-12-04T11:17-05:00",
+      "move": "imagine",
+      "detail": "",
+      "reason": "wander into Glimmerhaven and explore new wonders 🏞️💡",
+      "fallback": false,
+      "emoji": "🌟👀"
+    },
+    {
+      "time": "2026-12-04T11:18-05:00",
+      "move": "somewhere in his imagination",
+      "detail": "",
+      "reason": "carried on, nothing new happened",
+      "fallback": true,
+      "emoji": "🌟👀"
+    },
+    {
+      "time": "2026-12-04T11:19-05:00",
+      "move": "somewhere in his imagination",
+      "detail": "",
+      "reason": "carried on, nothing new happened",
+      "fallback": true,
+      "emoji": "🌟👀"
+    },
+    {
+      "time": "2026-12-04T11:21-05:00",
+      "move": "project",
+      "detail": "",
+      "reason": "build on recent fascination with Macrotristria lachlani 🐜💡",
+      "fallback": false,
+      "emoji": "📚💻"
+    },
+    {
+      "time": "2026-12-04T11:23-05:00",
+      "move": "visit",
+      "detail": "",
+      "reason": "Wander through Macrotristria lachlani's iridescent world 😊",
+      "fallback": false,
+      "emoji": ""
+    },
+    {
+      "time": "2026-12-04T11:25-05:00",
+      "move": "imagine",
+      "detail": "",
+      "reason": "Escape into Wonderwharf's endless possibilities",
+      "fallback": false,
+      "emoji": "🏰💡"
+    },
+    {
+      "time": "2026-12-04T11:26-05:00",
+      "move": "somewhere in his imagination",
+      "detail": "",
+      "reason": "carried on, nothing new happened",
+      "fallback": true,
+      "emoji": "🏰💡"
+    },
+    {
+      "time": "2026-12-04T11:26-05:00",
+      "move": "somewhere in his imagination",
+      "detail": "",
+      "reason": "carried on, nothing new happened",
+      "fallback": true,
+      "emoji": "🏰💡"
+    },
+    {
+      "time": "2026-12-04T11:27-05:00",
+      "move": "somewhere in his imagination",
+      "detail": "",
+      "reason": "carried on, nothing new happened",
+      "fallback": true,
+      "emoji": "🏰💡"
     }
   ],
   "recent_trips": [
@@ -18877,10 +18864,6 @@
         "what": "Glitchhaven is a cozy, ever-changing digital cave system. Glowing pixels and wispy circuitry illuminate the winding tunnels, where data drifts lazily like mist in the morning air. Strange, glowing plants sprout from the walls, their tendrils humming with gentle electricity.",
         "things": [
           {
-            "name": "Polyegg",
-            "left": "2026-12-03T16:05-05:00"
-          },
-          {
             "name": "Election Breadcrumbs",
             "left": "2026-12-03T18:04-05:00"
           },
@@ -18907,6 +18890,10 @@
           {
             "name": "note",
             "left": "2026-12-04T09:05-05:00"
+          },
+          {
+            "name": "Toybox",
+            "left": "2026-12-04T11:03-05:00"
           }
         ],
         "made": "2026-12-02T14:04-05:00",
@@ -18933,9 +18920,9 @@
           }
         ],
         "made": "2026-12-02T14:07-05:00",
-        "visits": 9,
+        "visits": 11,
         "door": null,
-        "last": "2026-12-04T09:20-05:00"
+        "last": "2026-12-04T11:26-05:00"
       },
       {
         "name": "Wonderwharf",
@@ -18991,15 +18978,19 @@
           {
             "name": "a small collection of sparkles",
             "left": "2026-12-04T02:29-05:00"
+          },
+          {
+            "name": "a small, glowing fragment of a scroll",
+            "left": "2026-12-04T11:18-05:00"
           }
         ],
         "made": "2026-12-03T09:18-05:00",
-        "visits": 5,
+        "visits": 6,
         "door": null,
-        "last": "2026-12-04T03:17-05:00"
+        "last": "2026-12-04T11:18-05:00"
       }
     ],
-    "here": "Glitchhaven"
+    "here": "Glimmerhaven"
   },
   "toys": [
     {
@@ -19049,6 +19040,14 @@
       "why": "create something fun with my newfound knowledge 🐜🎨",
       "idea": "a small interactive toy that simulates the life cycle of Macrotristria lachlani",
       "file": "creations/toys/2026-12-03-0728-cicada-cycle-simulator.html"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Bug Buddies",
+      "what": "** A fun interactive game where you learn about different insects and their amazing abilities!",
+      "why": "create something new and educational 🐜😊",
+      "idea": "a small interactive game that lets me learn about insects in a fun way",
+      "file": "creations/toys/2026-12-04-1111-bug-buddies.html"
     }
   ],
   "feed_visits": {
