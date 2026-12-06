@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <title>Warbler Wonderscape</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    
+    #canvas {
+      border: 1px solid black;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Long-Billed Forest Warbler Wonderscape</h1>
+  
+  <button id="move-button">Move the warbler!</button>
+  <div id="habitat">
+    <canvas id="warbler-habitat" width="400" height="300"></canvas>
+  </div>
+
+  <script>
+    let warbler = {
+      x: 100,
+      y: 150,
+      speed: 2
+    };
+
+    const canvas = document.getElementById('warbler-habitat');
+    const ctx = canvas.getContext('2d');
+
+    function drawWarbler() {
+      ctx.clearRect(0, 0, 400, 300);
+      ctx.fillStyle = 'blue';
+      ctx.beginPath();
+      ctx.arc(warbler.x, warbler.y, 10, 0, Math.PI*2);
+      ctx.fill();
+
+      ctx.font = "12px Arial";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      ctx.fillStyle = '#333';
+      ctx.fillText('Long-Billed Forest Warbler', warbler.x + 15, warbler.y - 10);
+
+      const habitatText = [
+        'Habitat: Temperate forest',
+        'Food: Insects and seeds',
+        'Behavior: Solitary, territorial'
+      ];
+
+      for (let i = 0; i < habitatText.length; i++) {
+        ctx.fillText(habitatText[i], 10, 20 + (i * 15));
+      }
+    }
+
+    document.getElementById('move-button').addEventListener('click', () => {
+      warbler.x += Math.floor(Math.random() * 50) - 25;
+      if (warbler.x < 0 || warbler.x > 380) {
+        warbler.speed *= -1;
+      }
+      drawWarbler();
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      ctx.clearRect(0, 0, 400, 300);
+      drawWarbler();
+    }
+
+    animate();
+
+    const habitatData = [
+      { name: 'Temperate forest', x: 10, y: 150 },
+      { name: 'Rainforest', x: 170, y: 50 },
+      { name: 'Grassland', x: 320, y: 220 }
+    ];
+
+    habitatData.forEach((data) => {
+      ctx.fillStyle = '#333';
+      ctx.font = "12px Arial";
+      ctx.textAlign = "center";
+      ctx.fillText(data.name, data.x + 50, data.y);
+    });
+  </script>
+</body>
+</html>
