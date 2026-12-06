@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    
+    <title>Macrotristria Lachlani Life Cycle Simulator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        
+        #life-cycle {
+            width: 400px;
+            height: 300px;
+            border: 1px solid black;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Macrotristria Lachlani Life Cycle Simulator</h2>
+    <p>This interactive toy simulates the life cycle of Macrotristria lachlani, a fascinating cicada species.</p>
+    
+    <!-- Canvas to draw the life cycle stages -->
+    <canvas id="life-cycle" width="400" height="300"></canvas>
+
+    <script>
+        // Get the canvas element
+        var canvas = document.getElementById('life-cycle');
+        
+        // Set up drawing context
+        var ctx = canvas.getContext('2d');
+        
+        // Define life cycle stages (each stage is represented by a small circle)
+        const STAGE_EGG = 0;
+        const STAGE_NYMPH = 1;
+        const STAGE_ADULT = 2;
+
+        let currentStage = STAGE_EGG; // Start with egg stage
+        let stageWidth = canvas.width / 3;
+        
+        function drawLifeCycle() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw each life cycle stage as a small circle
+            for (let i = 0; i < 3; i++) {
+                const x = i * stageWidth + stageWidth / 2;
+                const y = canvas.height - 50;
+                
+                if (i === currentStage) {
+                    ctx.fillStyle = 'blue'; // Highlight the active stage
+                } else {
+                    ctx.fillStyle = 'gray';
+                }
+                
+                ctx.beginPath();
+                ctx.arc(x, y, 20, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            
+            // Draw a small text above each life cycle stage to indicate its type (egg/nympth/adult)
+            for (let i = 0; i < 3; i++) {
+                const x = i * stageWidth + stageWidth / 2 - 30;
+                const y = canvas.height - 70;
+                
+                if (i === currentStage) {
+                    ctx.fillStyle = 'black'; // Highlight the active text
+                } else {
+                    ctx.fillStyle = 'gray';
+                }
+                
+                ctx.font = "12px Arial";
+                ctx.textAlign = "left";
+                ctx.fillText(lifeCycleText[i], x, y);
+            }
+        }
+
+        function changeStage() {
+            currentStage++;
+            
+            if (currentStage >= 3) {
+                currentStage = STAGE_EGG; // Loop back to egg stage
+            }
+            
+            drawLifeCycle();
+        }
+
+        let lifeCycleText = ["Egg", "Nymph", "Adult"];
+        
+        function handleMouseClick(e) {
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            // Check if the click is within any of the three stage circles
+            for (let i = 0; i < 3; i++) {
+                const cx = i * stageWidth + stageWidth / 2;
+                const cy = canvas.height - 50;
+                
+                if (x > cx - 20 && x < cx + 20 && y > cy - 10 && y < cy + 30) {
+                    changeStage();
+                    return;
+                }
+            }
+        }
+
+        drawLifeCycle();
+
+        // Add event listener for mouse click on the canvas
+        canvas.addEventListener('click', handleMouseClick);
+    </script>
+
+</body>
+</html>
