@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Magic Tapestries of Macrotristria Lachlani</title>
+  <style>
+    /* CSS styles for a whimsical feel */
+    body {
+      font-family: 'Comic Sans MS', cursive;
+      background-color: #F0E4CC; /* Warm sand color */
+    }
+    
+    canvas {
+      border: 1px solid black;
+      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    }
+    
+    button {
+      font-size: 16px;
+      padding: 10px;
+      margin: 5px;
+      border-radius: 10px;
+      background-color: #F7D2C4; /* Soft peach color */
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Magic Tapestries of Macrotristria Lachlani</h1>
+  <p>Click and weave your own magical tapestries with threads made of stardust!</p>
+  
+  <!-- Canvas for drawing the tapestry -->
+  <canvas id="tapestry" width="300" height="200"></canvas>
+  
+  <!-- Button to generate new thread color -->
+  <button onclick="generateThread()">Generate New Thread</button>
+  
+  <!-- Function to generate a random color for the threads -->
+  <script>
+    function generateThread() {
+      var r = Math.floor(Math.random() * 256);
+      var g = Math.floor(Math.random() * 256);
+      var b = Math.floor(Math.random() * 256);
+      
+      // Draw a new thread on the canvas
+      var ctx = document.getElementById('tapestry').getContext('2d');
+      ctx.beginPath();
+      ctx.arc(Math.floor(Math.random() * 290), Math.floor(Math.random() * 190), 5, 0, 2 * Math.PI);
+      ctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',1)';
+      ctx.fill();
+    }
+    
+    // Initial thread generation
+    generateThread();
+  </script>
+</body>
+</html>
