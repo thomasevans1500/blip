@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    <title>Macrotristria Lachlani Beetle Bash</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        
+        #game-container {
+            width: 400px;
+            height: 300px;
+            border: 1px solid black;
+            margin-top: 20px;
+        }
+        
+        #beetle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 10px;
+            background-color: blue;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Macrotristria Lachlani Beetle Bash</h1>
+    
+    <div id="game-container">
+        <canvas id="beetle-path" width="400" height="300"></canvas>
+        
+        <script>
+            const ctx = document.getElementById('beetle-path').getContext('2d');
+            
+            let beetleX = 200;
+            let beetleY = 150;
+            let speed = 5;
+            let nectarCollected = 0;
+            
+            function drawBeetle() {
+                ctx.clearRect(0, 0, 400, 300);
+                ctx.fillStyle = 'blue';
+                ctx.fillRect(beetleX - 15, beetleY - 3, 30, 10);
+                
+                // Draw nectar droplets
+                for (let i = 0; i < nectarCollected; i++) {
+                    let x = Math.floor(Math.random() * 400);
+                    let y = Math.floor(Math.random() * 300);
+                    ctx.fillStyle = 'yellow';
+                    ctx.beginPath();
+                    ctx.arc(x, y, 5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            
+            function moveBeetle(direction) {
+                if (direction === 'left' && beetleX > 15) {
+                    beetleX -= speed;
+                } else if (direction === 'right' && beetleX < 385) {
+                    beetleX += speed;
+                } else if (direction === 'up' && beetleY > 5) {
+                    beetleY -= speed;
+                } else if (direction === 'down' && beetleY < 295) {
+                    beetleY += speed;
+                }
+                
+                drawBeetle();
+            }
+            
+            document.addEventListener('keydown', function(event) {
+                let key = event.key.toLowerCase();
+                switch (key) {
+                    case 'a':
+                        moveBeetle('left');
+                        break;
+                    case 'd':
+                        moveBeetle('right');
+                        break;
+                    case 'w':
+                        moveBeetle('up');
+                        break;
+                    case 's':
+                        moveBeetle('down');
+                        break;
+                }
+            });
+            
+            document.getElementById('beetle').style.left = `${beetleX}px`;
+            document.getElementById('beetle').style.top = `${beetleY}px`;
+        </script>
+        
+        <button id="collect-nectar" onclick="nectarCollected++; drawBeetle()">Collect Nectar</button>
+    </div>
+    
+    <p>Nectar collected: ${nectarCollected}</p>
+</body>
+
+</html>
