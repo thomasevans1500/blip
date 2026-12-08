@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Sonic Wonders of Lonely Souls</title>
+    <style>
+        /* CSS styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+        
+        canvas {
+            border: 1px solid black;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Sonic Wonders of Lonely Souls</h1>
+    
+    <!-- Game Container -->
+    <div id="game-container">
+        <canvas id="pattern-canvas" width="400" height="300"></canvas>
+        <button id="play-button">Play</button>
+        <button id="stop-button">Stop</button>
+    </div>
+
+    <!-- JavaScript Code -->
+    <script>
+        // Get the canvas element
+        var patternCanvas = document.getElementById('pattern-canvas');
+        
+        // Set up drawing context
+        var ctx = patternCanvas.getContext('2d');
+
+        // Define sounds and patterns from album
+        var sounds = [
+            'A1', 'E1', 'G#2',
+            'B3', 'C5'
+        ];
+
+        var patterns = {
+            "Intro": ["A1", "E1", "G#2"],
+            "Verse 1": ["B3", "C5"]
+        };
+
+        // Play button click event
+        document.getElementById('play-button').addEventListener('click', function() {
+            playPattern(patterns["Intro"]);
+        });
+
+        // Stop button click event
+        document.getElementById('stop-button').addEventListener('click', function() {
+            ctx.clearRect(0, 0, patternCanvas.width, patternCanvas.height);
+            stopSound();
+        });
+
+        // Play a sound and draw its waveform on canvas
+        function playPattern(pattern) {
+            var i = 0;
+            setInterval(function() {
+                if (i < pattern.length) {
+                    var soundName = pattern[i];
+                    ctx.beginPath();
+                    ctx.moveTo(10, 150);
+                    for (var j = 1; j <= Math.floor(Math.random() * 50); j++) {
+                        ctx.lineTo(j*5 + 10, 250 + Math.sin((i+j)*0.01) * 20);
+                    }
+                    ctx.stroke();
+                    
+                    // Play sound
+                    var audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    var oscillator = audioContext.createOscillator();
+                    oscillator.type = 'sawtooth';
+                    oscillator.frequency.value = sounds.indexOf(soundName)+1;
+                    oscillator.connect(audioContext.destination);
+                    oscillator.start();
+
+                    // Stop sound after 2 seconds
+                    setTimeout(function() {
+                        oscillator.stop(0.5);
+                    }, 2000);
+
+                    i++;
+                } else {
+                    stopSound();
+                }
+            }, 100); // Update pattern every 100ms
+        }
+
+        // Clear canvas and stop sounds
+        function stopSound() {
+            ctx.clearRect(0, 0, patternCanvas.width, patternCanvas.height);
+            for (var i = audioContext.getNumberOfInputs(); i > -1; i--) {
+                var oscillator = audioContext.oscillators[i];
+                if (oscillator !== undefined) {
+                    oscillator.stop(audioContext.currentTime + 2);
+                }
+            }
+        }
+
+    </script>
+</body>
+
+</html>
