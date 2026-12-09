@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sonic Wonders of Lonely Souls</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+    }
+    
+    canvas {
+      border: 1px solid black;
+      width: 400px;
+      height: 300px;
+    }
+    
+    .button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Sonic Wonders of Lonely Souls</h2>
+  
+  <canvas id="gameCanvas"></canvas>
+  
+  <button class="button" onclick="playNote()">Play a Note!</button>
+  <button class="button" onclick="stopMusic()">Stop the Music</button>
+
+  <script>
+    // Set up canvas and context
+    var canvas = document.getElementById('gameCanvas');
+    var ctx = canvas.getContext('2d');
+
+    // Define some sounds
+    var noteSkins = {
+      "C4": ["c", 261.63],
+      "D4": ["d", 293.66],
+      "E4": ["e", 329.63]
+    };
+
+    function playNote() {
+      var randomKey = Object.keys(noteSkins)[Math.floor(Math.random()*Object.keys(noteSkins).length)];
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // Play the note
+      var audio = new Audio();
+      audio.src = "data:audio/wav;base64,UklGRjIAAABXQVZFZm10IBAAAAABALgAgCwAAAAB4AGQAegAAACwAAABaIAAAFAAAACTUALgBpAEIAAQABh//8AAP//AACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////wAAAAA=";
+      audio.play();
+      
+      // Draw a fun shape on the canvas
+      ctx.fillStyle = "#666";
+      var x = Math.floor(Math.random()*canvas.width);
+      var y = Math.floor(Math.random()*canvas.height);
+      ctx.fillRect(x, y, 20, 10);
+
+      setTimeout(function() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }, 500)
+    }
+
+    function stopMusic() {
+      document.getElementById("gameCanvas").style.display = "none";
+    }
+    
+    // Draw a fun background
+    ctx.fillStyle = "#f2f2f2";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Show the initial state of the game
+    playNote();
+  </script>
+</body>
+</html>
