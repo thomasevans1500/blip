@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    <title>Campanula Whisperer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        
+        #game-container {
+            width: 400px;
+            margin: auto;
+        }
+        
+        button {
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Campanula Whisperer</h1>
+    <div id="game-container">
+        <canvas id="pattern-canvas" width="400" height="300"></canvas>
+        <button onclick="playPattern()">Play Pattern 1</button>
+        <button onclick="playSound()">Make Sound</button>
+        
+        <!-- JavaScript code below -->
+    </div>
+
+    <script>
+        // Simple sound effect for making a 'whoosh' sound
+        function makeSound() {
+            var audio = new Audio('#');
+            audio.play();
+        }
+
+        // Simulate the pattern of Puccinia campanulae on the canvas
+        function playPattern() {
+            var ctx = document.getElementById("pattern-canvas").getContext("2d");
+            
+            // Clear the canvas and draw a simple wave-like pattern
+            ctx.clearRect(0, 0, 400, 300);
+            for (var x = 10; x < 390; x += 20) {
+                ctx.beginPath();
+                ctx.moveTo(x, 100 + Math.sin(Math.PI * 2 * x / 200) * 50);
+                ctx.lineTo(x+5, 150 - Math.sin(Math.PI * 2 * (x+5) / 200) * 40);
+                ctx.stroke();
+            }
+        }
+
+        // Make the sound effect play when a button is clicked
+        function playSound() {
+            makeSound();
+        }
+    </script>
+</body>
+</html>
