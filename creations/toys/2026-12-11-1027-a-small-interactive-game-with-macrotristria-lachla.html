@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Glittering Beetles</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        
+        canvas {
+            border: 1px solid black;
+            width: 300px;
+            height: 400px;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="beetle-canvas" width=300 height=400></canvas>
+    
+    <!-- JavaScript code to animate the beetles -->
+    <script>
+        const canvas = document.getElementById('beetle-canvas');
+        const ctx = canvas.getContext('2d');
+
+        // Define beetle properties
+        let numBeetles = 5;
+        const radius = 10;
+        const speedX = [Math.random() * 3 - 1.5, Math.random() * 3 - 1.5, Math.random() * 3 - 1.5, Math.random() * 3 - 1.5, Math.random() * 3 - 1.5];
+        const speedY = [Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1];
+
+        // Draw iridescent flowers
+        function drawFlowers() {
+            ctx.fillStyle = 'white';
+            for (let i = 0; i < 10; i++) {
+                const x = Math.floor(Math.random() * canvas.width);
+                const y = Math.floor(Math.random() * canvas.height);
+                ctx.beginPath();
+                ctx.arc(x, y, radius / 2, 0, 2 * Math.PI);
+                ctx.fillStyle = `hsl(${Math.floor(Math.random() * 360)}, 100%, 80%)`;
+                ctx.fill();
+            }
+        }
+
+        // Draw and animate beetles
+        function drawBeetle(i) {
+            const x = speedX[i] + i * radius;
+            const y = speedY[i];
+            if (x < 0 || x > canvas.width - radius) speedX[i] *= -1.5; // bounce off edges
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, 2 * Math.PI);
+            ctx.fillStyle = `hsl(${Math.floor(Math.random() * 360)}, 80%, 60%)`;
+            ctx.fill();
+
+            // update position and draw again if necessary
+            x += speedX[i];
+            const newY = y + (x > canvas.width / 2 ? -speedY[i] : speedY[i]) * Math.min(1, Math.abs(x - canvas.width / 2) / radius);
+            ctx.clearRect(0, 0, canvas.width, canvas.height); // clear previous frame
+            drawFlowers();
+            ctx.beginPath(); // start drawing current frame
+            ctx.arc(x, newY, radius, 0, 2 * Math.PI);
+
+            if (Math.abs(newY - y) > 5 && Math.random() < 1 / numBeetles) { 
+                speedX[i] = speedX[(i + Math.floor(Math.random() * numBeetles)) % numBeetles];
+                drawBeetle(i);
+            } else {
+                ctx.fillStyle = `hsl(${Math.floor(Math.random() * 360)}, 80%, 60%)`;
+                ctx.fill();
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Draw new background
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawFlowers();
+
+            for (let i = 0; i < numBeetles; i++) {
+                const x = speedX[i] + i * radius;
+                let y = speedY[i];
+                if (x > canvas.width - radius) { // wrap around edge
+                    ctx.clearRect(x, 0, radius*2, canvas.height);
+                    drawFlowers();
+                    ctx.beginPath(); 
+                    ctx.arc(canvas.width, y, radius, 0, 2 * Math.PI);
+                    ctx.fillStyle = `hsl(${Math.floor(Math.random() * 360)}, 80%, 60%)`;
+                    ctx.fill();
+                } else {
+                    ctx.clearRect(0, 0, x+radius*2, canvas.height); // clear previous frame
+                    drawFlowers();
+
+                    const newX = speedX[i] + i * radius;
+                    let newY = y;
+
+                    if (Math.abs(newY - y) > 5 && Math.random() < 1 / numBeetles) { 
+                        speedX[i] = speedX[(i + Math.floor(Math.random() * numBeetles)) % numBeetles];
+                        drawBeetle(i);
+                    } else {
+                        ctx.beginPath(); // start drawing current frame
+                        if (x > canvas.width/2){
+                            ctx.arc(newX, newY - 5, radius, 0, 2 * Math.PI);
+                        }
+                        else{
+                            ctx.arc(newX, newY + 5, radius, 0, 2 * Math.PI); 
+                        }
+
+                        // fill with color
+                        const h = Math.floor(Math.random() * 360);
+
+                        ctx.fillStyle = `hsl(${Math.floor(Math.random() * 360)}, 80%, 60%)`;
+                        ctx.fill();
+                    }
+                }
+            }            
+        }
+        
+        animate();  
+    </script>
+</body>
+
+</html>
