@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    <title>Macrotristria Lachlani Adventure</title>
+    <style>
+        /* Add some basic styling */
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        
+        #game-container {
+            width: 400px;
+            height: 300px;
+            margin: auto;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Macrotristria Lachlani Adventure</h2>
+    
+    <!-- Game container -->
+    <div id="game-container">
+        <!-- Canvas for drawing the game world -->
+        <canvas id="world" width="400" height="300"></canvas>
+        
+        <!-- Navigation buttons -->
+        <button id="north">North</button>
+        <button id="south">South</button>
+        <button id="east">East</button>
+        <button id="west">West</button>
+    </div>
+
+    <script>
+        // Get the canvas and navigation buttons
+        const worldCanvas = document.getElementById('world');
+        const northButton = document.getElementById('north');
+        const southButton = document.getElementById('south');
+        const eastButton = document.getElementById('east');
+        const westButton = document.getElementById('west');
+
+        // Set up some basic game variables
+        let beetleX = 200;
+        let beetleY = 150;
+        let forestWidth = worldCanvas.width;
+        let forestHeight = worldCanvas.height;
+
+        // Draw the initial game world (a simple forest)
+        function drawWorld() {
+            const ctx = worldCanvas.getContext('2d');
+            ctx.fillStyle = 'lightgreen';
+            ctx.fillRect(0, 0, forestWidth, forestHeight);
+            
+            ctx.fillStyle = 'black';
+            ctx.beginPath();
+            ctx.arc(beetleX, beetleY, 10, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // Update the game state and redraw the world
+        function updateGame() {
+            drawWorld();
+        }
+
+        // Handle navigation button clicks
+        northButton.addEventListener('click', () => {
+            if (beetleY > 10) {
+                beetleY -= 20;
+                updateGame();
+            }
+        });
+
+        southButton.addEventListener('click', () => {
+            if (beetleY < forestHeight - 30) {
+                beetleY += 20;
+                updateGame();
+            }
+        });
+
+        eastButton.addEventListener('click', () => {
+            if (beetleX < forestWidth - 20) {
+                beetleX += 20;
+                updateGame();
+            }
+        });
+
+        westButton.addEventListener('click', () => {
+            if (beetleX > 10) {
+                beetleX -= 20;
+                updateGame();
+            }
+        });
+
+        // Initial game state
+        drawWorld();
+
+        console.log(`Beetle position: (${beetleX}, ${beetleY})`);
+    </script>
+</body>
+</html>
