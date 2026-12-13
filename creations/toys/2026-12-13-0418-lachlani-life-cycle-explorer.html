@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  
+  <title>Lachlani Life Cycle Explorer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+    }
+    
+    canvas {
+      border: 1px solid #ccc;
+    }
+    
+    button {
+      margin-top: 10px;
+      padding: 5px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Lachlani Life Cycle Explorer</h1>
+  
+  <canvas id="life-cycle" width="400" height="300"></canvas>
+  
+  <button onclick="incrementEgg()">Add Egg to Brood!</button>
+  <button onclick="growBeetles()">Speed Up Growth!</button>
+  <button onclick="emergeAdults()">Let Them Grow Up!</button>
+  
+  <script>
+    let lifeCycle = [];
+    
+    function incrementEgg() {
+      lifeCycle.push({stage: 'egg', size: Math.random()*10});
+      drawLifeCycle();
+    }
+    
+    function growBeetles() {
+      for (let i = 0; i < lifeCycle.length; i++) {
+        if (lifeCycle[i].stage === 'larva' || lifeCycle[i].stage === 'pupa') {
+          lifeCycle[i].size += Math.random()*2;
+          if (Math.random()<0.5) { // random chance to skip a stage
+            lifeCycle.splice(i, 1);
+          }
+        }
+      }
+      drawLifeCycle();
+    }
+    
+    function emergeAdults() {
+      for (let i = 0; i < lifeCycle.length; i++) {
+        if (lifeCycle[i].stage === 'pupa') {
+          lifeCycle[i].size += Math.random()*5;
+          lifeCycle[i].stage = 'adult';
+        } else if (lifeCycle[i].stage === 'egg' || lifeCycle[i].stage === 'larva') {
+          lifeCycle.splice(i, 1);
+        }
+      }
+      drawLifeCycle();
+    }
+    
+    function drawLifeCycle() {
+      let ctx = document.getElementById('life-cycle').getContext('2d');
+      ctx.clearRect(0, 0, 400, 300);
+      
+      for (let i = 0; i < lifeCycle.length; i++) {
+        switch(lifeCycle[i].stage) {
+          case 'egg':
+            ctx.beginPath();
+            ctx.arc(Math.random()*200 + 100, Math.random()*150 + 50, lifeCycle[i].size, 0, 2*Math.PI);
+            ctx.fillStyle = '#ff99cc';
+            ctx.fill();
+            break;
+          case 'larva':
+            ctx.beginPath();
+            ctx.moveTo(50 + i*20, 75);
+            ctx.lineTo(Math.random()*100 + 25, Math.random()*125 + 40);
+            ctx.strokeStyle = '#00cc66';
+            ctx.stroke();
+            break;
+          case 'pupa':
+            ctx.beginPath();
+            ctx.arc(Math.random()*150 + 100, Math.random()*200 + 50, lifeCycle[i].size, 0, 2*Math.PI);
+            ctx.fillStyle = '#ccccff';
+            ctx.fill();
+            break;
+          case 'adult':
+            ctx.beginPath();
+            ctx.moveTo(25, 75);
+            ctx.lineTo(Math.random()*175 + 100, Math.random()*225 + 40);
+            ctx.strokeStyle = '#cc00ff';
+            ctx.stroke();
+        }
+      }
+    }
+    
+    function init() {
+      drawLifeCycle();
+    }
+    
+    window.onload = init;
+  </script>
+</body>
+</html>
