@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <title>Macrotristria Lachlani Life Cycle Simulator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    
+    #canvas {
+      border: 1px solid black;
+      width: 400px;
+      height: 300px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Macrotristria Lachlani Life Cycle Simulator</h2>
+  
+  <!-- Canvas element for drawing the life cycle -->
+  <canvas id="canvas"></canvas>
+  
+  <!-- Button to start/stop simulation -->
+  <button onclick="startSimulation()">Start Simulation</button>
+  
+  <!-- Buttons to interact with life cycle stages -->
+  <button id="eggButton" disabled>Egg</button>
+  <button id="larvaButton" disabled>Larva</button>
+  <button id="pupaButton" disabled>Pupa</button>
+  <button id="adultButton">Adult</button>
+  
+  <!-- JavaScript code for simulation and interaction -->
+  <script>
+    let lifeCycle = {
+      egg: true,
+      larva: false,
+      pupa: false,
+      adult: false
+    };
+    
+    function drawLifeCycle() {
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      
+      // Clear the canvas
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      if (lifeCycle.egg) {
+        ctx.fillStyle = 'blue';
+        ctx.fillRect(50, 100, 20, 10); // Draw an egg
+      } else if (lifeCycle.larva) {
+        ctx.fillStyle = 'green';
+        ctx.beginPath();
+        ctx.arc(200, 150, 30, 0, Math.PI*2);
+        ctx.fill(); // Draw a larva
+      } else if (lifeCycle.pupa) {
+        ctx.fillStyle = 'yellow';
+        ctx.fillRect(50, 100, 20, 10); // Draw a pupa
+      }
+    }
+    
+    function startSimulation() {
+      const eggButton = document.getElementById('eggButton');
+      const larvaButton = document.getElementById('larvaButton');
+      const pupaButton = document.getElementById('pupaButton');
+      
+      eggButton.disabled = true;
+      larvaButton.disabled = false;
+      pupaButton.disabled = false;
+    }
+    
+    // Update life cycle stages on button clicks
+    document.getElementById('eggButton').addEventListener('click', () => {
+      lifeCycle.egg = !lifeCycle.egg;
+      drawLifeCycle();
+    });
+    
+    document.getElementById('larvaButton').addEventListener('click', () => {
+      lifeCycle.larva = !lifeCycle.larva;
+      drawLifeCycle();
+    });
+    
+    document.getElementById('pupaButton').addEventListener('click', () => {
+      lifeCycle.pupa = !lifeCycle.pupa;
+      drawLifeCycle();
+    });
+  </script>
+</body>
+</html>
