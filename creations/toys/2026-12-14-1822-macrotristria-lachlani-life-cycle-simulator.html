@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Macrotristria Lachlani Life Cycle Simulator</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+        }
+        
+        #canvas {
+            border: 1px solid black;
+        }
+        
+        button {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Macrotristria Lachlani Life Cycle Simulator</h2>
+    <button id="start-btn">Start Simulation</button>
+    <canvas id="life-cycle" width="400" height="300"></canvas>
+
+    <script>
+        let lifeCycle = {
+            stages: ['Egg', 'Larva 1', 'Larva 2', 'Pupa'],
+            currentStage: 0,
+            speed: 10
+        };
+
+        const canvas = document.getElementById('life-cycle');
+        const ctx = canvas.getContext('2d');
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.font = "24px Arial";
+            ctx.fillStyle = 'black';
+            ctx.textAlign = 'center';
+
+            ctx.fillText(lifeCycle.stages[lifeCycle.currentStage], canvas.width / 2, 50);
+
+            let x = canvas.width / 4;
+            for (let i = 0; i < lifeCycle.stages.length; i++) {
+                if (i === lifeCycle.currentStage) {
+                    ctx.fillStyle = 'green';
+                } else {
+                    ctx.fillStyle = 'gray';
+                }
+                ctx.fillRect(x, 100 + (i * 50), canvas.width / 4 - x, 20);
+                x += canvas.width / 4;
+            }
+
+            let y = 150;
+            for (let i = lifeCycle.stages.length; i > 0; i--) {
+                if (lifeCycle.currentStage < lifeCycle.stages.length && i === lifeCycle.currentStage + 1) {
+                    ctx.fillStyle = 'blue';
+                } else {
+                    ctx.fillStyle = 'gray';
+                }
+                ctx.fillRect(10, y, canvas.width - 20, 20);
+                y += 30;
+            }
+
+            if (lifeCycle.speed > 0 && lifeCycle.stages[lifeCycle.currentStage] === 'Egg') {
+                lifeCycle.speed--;
+                document.getElementById('start-btn').disabled = true;
+            }
+        }
+
+        function nextStage() {
+            if (lifeCycle.stages.length - 1 > lifeCycle.currentStage) {
+                lifeCycle.currentStage++;
+            } else {
+                alert("Simulation complete!");
+                location.reload();
+            }
+        }
+
+        const startBtn = document.getElementById('start-btn');
+        startBtn.addEventListener('click', () => {
+            draw();
+            setInterval(draw, 100);
+            setInterval(nextStage, 5000);
+            let intervalId = setInterval(() => lifeCycle.speed--, 10);
+
+            setTimeout(() => {
+                clearInterval(intervalId);
+                startBtn.disabled = false;
+            }, 15000);
+        });
+    </script>
+</body>
+</html>

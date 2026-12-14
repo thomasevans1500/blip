@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    <title>Macrotristria Lachlani Life Cycle Sim</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+        
+        #life-cycle-sim {
+            width: 400px;
+            height: 300px;
+            border: 1px solid black;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+    <h2>Macrotristria Lachlani Life Cycle Sim</h2>
+    
+    <!-- Canvas element to draw the life cycle simulation -->
+    <canvas id="life-cycle-canvas" width="400" height="300"></canvas>
+    
+    <!-- Buttons to control the simulation -->
+    <button onclick="startSimulation()">Start Simulation</button>
+    <button onclick="pauseSimulation()">Pause Simulation</button>
+    <button onclick="resetSimulation()">Reset Simulation</button>
+
+    <!-- JavaScript code for the simulation -->
+    <script>
+        // Get the canvas element
+        var canvas = document.getElementById('life-cycle-canvas');
+        
+        // Get the 2D drawing context
+        var ctx = canvas.getContext('2d');
+        
+        // Define the life cycle stages and their corresponding images
+        var stages = [
+            {stage: 'egg', image: '#'},
+            {stage: 'larva', image: '#'},
+            {stage: 'pupa', image: '#'},
+            {stage: 'adult', image: '#'}
+        ];
+        
+        // Define the simulation variables
+        var currentStage = 0;
+        var simulationRunning = false;
+        
+        // Function to start the simulation
+        function startSimulation() {
+            if (!simulationRunning) {
+                simulationRunning = true;
+                nextStage();
+            }
+        }
+        
+        // Function to pause the simulation
+        function pauseSimulation() {
+            simulationRunning = false;
+        }
+        
+        // Function to reset the simulation
+        function resetSimulation() {
+            currentStage = 0;
+            simulationRunning = false;
+            drawLifeCycle();
+        }
+        
+        // Function to move to the next stage of the life cycle
+        function nextStage() {
+            if (simulationRunning) {
+                currentStage++;
+                if (currentStage >= stages.length) {
+                    currentStage = 0;
+                }
+                drawLifeCycle();
+                setTimeout(nextStage, 2000); // Move to the next stage every 2 seconds
+            }
+        }
+        
+        // Function to draw the life cycle simulation on the canvas
+        function drawLifeCycle() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (var i = currentStage; i < stages.length; i++) {
+                var stage = stages[i];
+                ctx.drawImage(new Image(), stage.image, 10 + i * 50, 20); // Draw the image of each stage
+            }
+        }
+    </script>
+</body>
+</html>
