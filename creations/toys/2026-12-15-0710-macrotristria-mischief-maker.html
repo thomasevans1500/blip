@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <title>Macrotristria Mischief Maker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    
+    #canvas {
+      border: 1px solid black;
+      margin-top: 20px;
+    }
+    
+    button {
+      padding: 10px;
+      margin: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Macrotristria Mischief Maker</h1>
+  
+  <canvas id="beetle-canvas" width="400" height="300"></canvas>
+  <button onclick="moveLeft()">Move Left!</button>
+  <button onclick="moveRight()">Move Right!</button>
+  <button onclick="jumpUp()">Jump Up!</button>
+  <button onclick="dance()">Dance!</button>
+
+  <script>
+    const canvas = document.getElementById('beetle-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let beetleX = canvas.width / 2;
+    let beetleY = canvas.height - 50;
+
+    function drawBeetle() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'blue';
+      ctx.fillRect(beetleX, beetleY, 20, 20);
+
+      // draw hillside
+      ctx.strokeStyle = 'green';
+      ctx.beginPath();
+      ctx.moveTo(canvas.width / 2 - 100, 50);
+      ctx.lineTo(canvas.width / 2 + 100, 50);
+      ctx.stroke();
+
+      // update position and redraw
+      if (beetleX < canvas.width) {
+        beetleX += 5;
+      }
+    }
+
+    function moveLeft() {
+      beetleX -= 20;
+    }
+
+    function moveRight() {
+      beetleX += 20;
+    }
+
+    function jumpUp() {
+      beetleY -= 50;
+    }
+
+    function dance() {
+      // randomize movement for a bit
+      for (let i = 0; i < 10; i++) {
+        if (Math.random() > 0.5) {
+          moveLeft();
+        } else {
+          moveRight();
+        }
+        jumpUp();
+      }
+    }
+
+    drawBeetle();
+
+    // animate beetle movement
+    setInterval(drawBeetle, 100);
+  </script>
+</body>
+</html>
