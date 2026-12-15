@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <title>Lachlani Dance</title>
+  <style>
+    /* Simple styles to make it look cute */
+    body { font-family: Arial, sans-serif; }
+    canvas { border: 1px solid black; }
+  </style>
+</head>
+<body>
+  <h1>Watch Macrotristria lachlani dance!</h1>
+  <canvas id="dance" width="400" height="300"></canvas>
+
+  <script>
+    // Get the canvas element
+    var c = document.getElementById('dance');
+    var ctx = c.getContext('2d');
+
+    // Function to draw a lachlani beetle
+    function drawBeetle(x, y) {
+      ctx.fillStyle = 'black';
+      ctx.beginPath();
+      ctx.arc(x, y, 10, 0, Math.PI*2);
+      ctx.fill();
+
+      ctx.strokeStyle = 'blue';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(x + 20, y - 15, 5, 0, Math.PI*2);
+      ctx.stroke();
+    }
+
+    // Function to animate the beetles
+    function dance() {
+      c.clearRect(0, 0, 400, 300);
+
+      // Move each beetle a little bit
+      for (var i = 0; i < 10; i++) {
+        var x = Math.floor(Math.random() * 380) + 10;
+        var y = Math.floor(Math.random() * 280) + 10;
+
+        drawBeetle(x, y);
+      }
+
+      // Call dance again in a bit
+      setTimeout(dance, 1000/60); // 60 FPS
+    }
+
+    // Start the animation
+    dance();
+  </script>
+</body>
+</html>
