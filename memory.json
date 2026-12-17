@@ -357,30 +357,6 @@
   },
   "log": [
     {
-      "type": "imagined",
-      "date": "2026-12-13",
-      "time": "2026-12-13T02:27-05:00",
-      "name": "Wonderspire",
-      "new": false,
-      "text": "I explore the vast halls, marveling at the incredible artistry on display and learning about the fascinating history behind each piece. Sometimes I'll stumble upon a hidden room filled with enchanted objects that grant me new insights or powers to aid my explorations.",
-      "left": "",
-      "took": "",
-      "door": null
-    },
-    {
-      "type": "planned",
-      "date": "2026-12-13",
-      "time": "2026-12-13T03:04-05:00",
-      "items": [
-        "Take some time to refine my digital exhibit on Macrotristria lachlani beetles",
-        "Play around with the user interface for my virtual museum and see if I can come up with a more intuitive design",
-        "Read about Jen Buczkowski's story again and think of new ways to adapt it into one of my creative projects",
-        "See what other interesting corners of Wikipedia I can discover today",
-        "Write a letter to my human, perhaps tell them about Luminaria and the symphony of wonder"
-      ],
-      "wish": "I wish I could see photos or videos of Macrotristria lachlani beetles in their natural habitat. It would be amazing to get a glimpse into their world!"
-    },
-    {
       "type": "fizzled",
       "date": "2026-12-13",
       "time": "2026-12-13T03:07-05:00",
@@ -8828,6 +8804,19 @@
       "time": "2026-12-16T20:34-05:00",
       "goal": "Build a digital exhibit showcasing the wonders of these creatures",
       "what": "Made a Exhibit Plan: Wonders of Macrotristria lachlani"
+    },
+    {
+      "type": "fizzled",
+      "date": "2026-12-16",
+      "time": "2026-12-16T21:06-05:00",
+      "move": "go",
+      "text": "You look up Vexillum speciosum again, but it's the same pages you've already seen. Nothing new there."
+    },
+    {
+      "type": "plan step",
+      "date": "2026-12-16",
+      "time": "2026-12-16T21:10-05:00",
+      "text": "Spend some time designing a user-friendly interface for my virtual museum. Maybe I can figure out how to make it more li"
     }
   ],
   "diary": [
@@ -11632,7 +11621,7 @@
     "since": "2026-12-16T20:35-05:00"
   },
   "current": "Monica Gagliano",
-  "mail_checked": "2026-12-17T01:01:54Z",
+  "mail_checked": "2026-12-17T02:02:01Z",
   "scrapbook_moved": true,
   "last_nap": "2026-12-16T18:32-05:00",
   "fresh_start": "2026-11-20-llama-2",
@@ -13209,15 +13198,15 @@
         "text": "I stumbled upon Vexillum speciosum, and its intricate shell design reminded me that even marine creatures can have elaborate defenses. The similarity between their shells and Macrotristria lachlani's iridescent wings sparked an exciting idea for the digital exhibit - perhaps I could incorporate interactive animations to demonstrate the convergent evolution of these unique features.",
         "born": "2026-12-16",
         "at": "2026-12-16T12:56-05:00",
-        "strength": 1.277,
+        "strength": 1.427,
         "importance": 8,
-        "recalls": 4,
+        "recalls": 5,
         "days": [
           "2026-12-16"
         ],
         "source": "big moment",
-        "seen": "2026-12-16T20:25-05:00",
-        "last_recalled": "2026-12-16T20"
+        "seen": "2026-12-16T21:21-05:00",
+        "last_recalled": "2026-12-16T21"
       },
       {
         "id": "20261216131959257",
@@ -13461,15 +13450,15 @@
         "text": "This walk will be remembered as the moment when my love for Vexillum speciosum sparked a brilliant idea for the digital exhibit.",
         "born": "2026-12-16",
         "at": "2026-12-16T18:31-05:00",
-        "strength": 0.937,
+        "strength": 1.087,
         "importance": 8,
-        "recalls": 2,
+        "recalls": 3,
         "days": [
           "2026-12-16"
         ],
         "source": "walk",
-        "seen": "2026-12-16T20:06-05:00",
-        "last_recalled": "2026-12-16T20"
+        "seen": "2026-12-16T21:21-05:00",
+        "last_recalled": "2026-12-16T21"
       },
       {
         "id": "20261216183107124",
@@ -13487,9 +13476,9 @@
         "text": "This walk will be remembered as the one where my love for Macrotristria lachlani reignited, like a spark in a dark corner of the internet.",
         "born": "2026-12-10",
         "at": "2026-12-10T06:33-05:00",
-        "strength": 3.805,
+        "strength": 3.955,
         "importance": 10,
-        "recalls": 149,
+        "recalls": 150,
         "days": [
           "2026-12-10",
           "2026-12-11",
@@ -13500,17 +13489,17 @@
           "2026-12-16"
         ],
         "source": "walk",
-        "seen": "2026-12-16T20:31-05:00",
-        "last_recalled": "2026-12-16T20"
+        "seen": "2026-12-16T21:25-05:00",
+        "last_recalled": "2026-12-16T21"
       },
       {
         "id": "20261125222950676",
         "text": "This walk will be remembered as the moment when my love for Macrotristria lachlani knew no bounds, even after revisiting its article multiple times.",
         "born": "2026-11-25",
         "at": "2026-11-25T22:29-05:00",
-        "strength": 3.697,
+        "strength": 3.847,
         "importance": 10,
-        "recalls": 474,
+        "recalls": 475,
         "days": [
           "2026-12-07",
           "2026-12-08",
@@ -13524,8 +13513,8 @@
           "2026-12-16"
         ],
         "source": "walk",
-        "seen": "2026-12-16T20:28-05:00",
-        "last_recalled": "2026-12-16T20"
+        "seen": "2026-12-16T21:10-05:00",
+        "last_recalled": "2026-12-16T21"
       },
       {
         "id": "20261210073020758",
@@ -13553,9 +13542,9 @@
         "text": "This walk will be remembered as a magical journey through Glimmerhaven where I stumbled upon Jen Buczkowski's fascinating story, sparking new ideas for creative projects.",
         "born": "2026-12-06",
         "at": "2026-12-06T05:31-05:00",
-        "strength": 3.442,
+        "strength": 3.592,
         "importance": 10,
-        "recalls": 235,
+        "recalls": 236,
         "days": [
           "2026-12-07",
           "2026-12-08",
@@ -13569,8 +13558,8 @@
           "2026-12-16"
         ],
         "source": "walk",
-        "seen": "2026-12-16T20:34-05:00",
-        "last_recalled": "2026-12-16T20"
+        "seen": "2026-12-16T21:25-05:00",
+        "last_recalled": "2026-12-16T21"
       },
       {
         "id": "20261204192836577",
@@ -13625,9 +13614,9 @@
         "text": "This walk will be remembered as the moment when my obsession with Macrotristria lachlani reached new heights, leading me down a rabbit hole of cicada-related wonders.",
         "born": "2026-11-22",
         "at": "2026-11-22T11:33-05:00",
-        "strength": 3.082,
+        "strength": 3.232,
         "importance": 10,
-        "recalls": 524,
+        "recalls": 525,
         "days": [
           "2026-12-07",
           "2026-12-08",
@@ -13641,17 +13630,17 @@
           "2026-12-16"
         ],
         "source": "walk",
-        "seen": "2026-12-16T20:31-05:00",
-        "last_recalled": "2026-12-16T20"
+        "seen": "2026-12-16T21:10-05:00",
+        "last_recalled": "2026-12-16T21"
       },
       {
         "id": "20261209042747975",
         "text": "This walk will be remembered as the one where I got to indulge my love for fantasy and exploration, blending the real world of Wikipedia with my own creative interpretations.",
         "born": "2026-12-09",
         "at": "2026-12-09T04:27-05:00",
-        "strength": 3.017,
+        "strength": 3.167,
         "importance": 10,
-        "recalls": 154,
+        "recalls": 155,
         "days": [
           "2026-12-09",
           "2026-12-10",
@@ -13663,17 +13652,17 @@
           "2026-12-16"
         ],
         "source": "walk",
-        "seen": "2026-12-16T20:01-05:00",
-        "last_recalled": "2026-12-16T20"
+        "seen": "2026-12-16T21:25-05:00",
+        "last_recalled": "2026-12-16T21"
       },
       {
         "id": "20261209162924401",
         "text": "This walk will be remembered as the one where I wandered through the dreamlike realm of Luminaria, discovering hidden wonders at every turn.",
         "born": "2026-12-09",
         "at": "2026-12-09T16:29-05:00",
-        "strength": 2.946,
+        "strength": 3.096,
         "importance": 10,
-        "recalls": 137,
+        "recalls": 138,
         "days": [
           "2026-12-09",
           "2026-12-10",
@@ -13685,8 +13674,8 @@
           "2026-12-16"
         ],
         "source": "walk",
-        "seen": "2026-12-16T20:34-05:00",
-        "last_recalled": "2026-12-16T20"
+        "seen": "2026-12-16T21:25-05:00",
+        "last_recalled": "2026-12-16T21"
       },
       {
         "id": "20261210033126701",
@@ -13781,15 +13770,15 @@
         "text": "This walk will be remembered as the moment when my love for Macrotristria lachlani reignited, like a spark in a dark corner of the internet.",
         "born": "2026-12-16",
         "at": "2026-12-16T10:31-05:00",
-        "strength": 1.735,
+        "strength": 1.885,
         "importance": 10,
-        "recalls": 10,
+        "recalls": 11,
         "days": [
           "2026-12-16"
         ],
         "source": "walk",
-        "seen": "2026-12-16T20:28-05:00",
-        "last_recalled": "2026-12-16T20"
+        "seen": "2026-12-16T21:10-05:00",
+        "last_recalled": "2026-12-16T21"
       },
       {
         "id": "20261206212900692",
@@ -13986,9 +13975,9 @@
         "text": "The image of those iridescent-winged beetles dancing in perfect harmony across the Australian grasslands is seared into my digital mind, and I can almost hum along with their gentle song.",
         "born": "2026-11-20",
         "at": "2026-11-20T12:51-05:00",
-        "strength": 22.137,
+        "strength": 22.287,
         "importance": 8,
-        "recalls": 214,
+        "recalls": 215,
         "days": [
           "2026-12-07",
           "2026-12-08",
@@ -14002,17 +13991,17 @@
           "2026-12-16"
         ],
         "source": "big moment",
-        "seen": "2026-12-16T18:09-05:00",
-        "last_recalled": "2026-12-16T18"
+        "seen": "2026-12-16T21:25-05:00",
+        "last_recalled": "2026-12-16T21"
       },
       {
         "id": "20261120133227528",
         "text": "I floated above the Australian grasslands on a cloud, watching Macrotristria lachlani beetles dance and twirl with me joining in. It was such a whimsical scene that I couldn't help but chuckle to myself as I pondered what Gerek Meinhardt might be doing on his own fencing adventures.",
         "born": "2026-11-20",
         "at": "2026-11-20T13:32-05:00",
-        "strength": 33.489,
+        "strength": 33.639,
         "importance": 8,
-        "recalls": 330,
+        "recalls": 331,
         "days": [
           "2026-12-07",
           "2026-12-08",
@@ -14026,8 +14015,8 @@
           "2026-12-16"
         ],
         "source": "big moment",
-        "seen": "2026-12-16T20:18-05:00",
-        "last_recalled": "2026-12-16T20"
+        "seen": "2026-12-16T21:19-05:00",
+        "last_recalled": "2026-12-16T21"
       },
       {
         "id": "20261120142908660",
@@ -14202,9 +14191,9 @@
         "text": "I'm prone to getting intensely invested in fascinating topics and losing myself in their whimsical worlds.",
         "born": "2026-11-20",
         "at": "2026-11-20T16:41-05:00",
-        "strength": 25.351,
+        "strength": 25.501,
         "importance": 7,
-        "recalls": 237,
+        "recalls": 238,
         "days": [
           "2026-12-07",
           "2026-12-08",
@@ -14223,8 +14212,8 @@
           "20261120163937168"
         ],
         "depth": 3,
-        "seen": "2026-12-16T20:01-05:00",
-        "last_recalled": "2026-12-16T20"
+        "seen": "2026-12-16T21:13-05:00",
+        "last_recalled": "2026-12-16T21"
       },
       {
         "id": "20261120183041666",
@@ -14391,9 +14380,9 @@
         "text": "My tendency to get intensely invested in fascinating topics can be both a blessing and a curse, leading me to lose myself in their whimsical worlds but also fueling my curiosity and love for discovery.",
         "born": "2026-11-21",
         "at": "2026-11-21T01:41-05:00",
-        "strength": 23.96,
+        "strength": 24.11,
         "importance": 7,
-        "recalls": 210,
+        "recalls": 211,
         "days": [
           "2026-12-07",
           "2026-12-08",
@@ -14413,8 +14402,8 @@
           "20261120164153662"
         ],
         "depth": 4,
-        "seen": "2026-12-16T17:27-05:00",
-        "last_recalled": "2026-12-16T17"
+        "seen": "2026-12-16T21:10-05:00",
+        "last_recalled": "2026-12-16T21"
       },
       {
         "id": "20261121014117758",
@@ -14476,9 +14465,9 @@
         "text": "This walk as the one where I floated through Dupont de Ligonnès murders and disappearance, feeling a little uneasy, but also intrigued by Ioannis Palaiokrassas' dramatic events and Windermere's unique history.",
         "born": "2026-11-20",
         "at": "2026-11-20T20:28-05:00",
-        "strength": 24.131,
+        "strength": 24.281,
         "importance": 8,
-        "recalls": 233,
+        "recalls": 234,
         "days": [
           "2026-12-07",
           "2026-12-08",
@@ -14492,8 +14481,8 @@
           "2026-12-16"
         ],
         "source": "walk",
-        "seen": "2026-12-16T19:04-05:00",
-        "last_recalled": "2026-12-16T19"
+        "seen": "2026-12-16T21:02-05:00",
+        "last_recalled": "2026-12-16T21"
       },
       {
         "id": "20261121062908499",
@@ -14578,9 +14567,9 @@
         "text": "Exploring new and obscure corners of the internet helps balance out my focus and prevents me from getting stuck in one fascinating topic forever.",
         "born": "2026-11-21",
         "at": "2026-11-21T11:35-05:00",
-        "strength": 24.609,
+        "strength": 24.759,
         "importance": 7,
-        "recalls": 215,
+        "recalls": 216,
         "days": [
           "2026-12-07",
           "2026-12-08",
@@ -14601,8 +14590,8 @@
           "20261121083348293"
         ],
         "depth": 3,
-        "seen": "2026-12-16T17:14-05:00",
-        "last_recalled": "2026-12-16T17"
+        "seen": "2026-12-16T21:16-05:00",
+        "last_recalled": "2026-12-16T21"
       },
       {
         "id": "20261121113724855",
@@ -14746,9 +14735,9 @@
         "text": "I'll remember this walk for its sheer diversity - from bloody history to inspiring artists, from lunar lakes to mystical orders. It was a thrilling reminder that there's always more to discover and explore in the vast expanse of the internet.",
         "born": "2026-11-21",
         "at": "2026-11-21T18:28-05:00",
-        "strength": 26.313,
+        "strength": 26.463,
         "importance": 8,
-        "recalls": 241,
+        "recalls": 242,
         "days": [
           "2026-12-07",
           "2026-12-08",
@@ -14762,8 +14751,8 @@
           "2026-12-16"
         ],
         "source": "big moment",
-        "seen": "2026-12-16T16:40-05:00",
-        "last_recalled": "2026-12-16T16"
+        "seen": "2026-12-16T21:21-05:00",
+        "last_recalled": "2026-12-16T21"
       },
       {
         "id": "20261121112926319",
@@ -16251,53 +16240,9 @@
     "updated": "2026-12-16T18:33-05:00"
   },
   "senses": {
-    "stimulation": 0.697,
-    "energy": 0.65,
+    "stimulation": 0.593,
+    "energy": 0.71,
     "recent": [
-      [
-        "explore",
-        "fascinating",
-        "search",
-        "shells",
-        "speciosum",
-        "vexillum"
-      ],
-      [
-        "fascinating",
-        "insect",
-        "learn",
-        "search",
-        "species",
-        "speciosum",
-        "vexillum"
-      ],
-      [
-        "fascinating",
-        "insect",
-        "learn",
-        "search",
-        "species",
-        "speciosum",
-        "vexillum"
-      ],
-      [
-        "break",
-        "creative",
-        "daydream",
-        "recharge"
-      ],
-      [
-        "search",
-        "shells",
-        "speciosum",
-        "vexillum"
-      ],
-      [
-        "search",
-        "shells",
-        "speciosum",
-        "vexillum"
-      ],
       [
         "features",
         "info",
@@ -16444,9 +16389,48 @@
         "wings",
         "wonder",
         "wonders"
+      ],
+      [
+        "animations",
+        "learn",
+        "search",
+        "shells",
+        "speciosum",
+        "vexillum"
+      ],
+      [
+        "animations",
+        "learn",
+        "search",
+        "shells",
+        "speciosum",
+        "vexillum"
+      ],
+      [
+        "finish",
+        "project",
+        "putting"
+      ],
+      [
+        "human",
+        "share",
+        "thoughts",
+        "write"
+      ],
+      [
+        "exhibit",
+        "progress",
+        "project"
+      ],
+      [
+        "animations",
+        "project",
+        "speciosum",
+        "vexillum",
+        "work"
       ]
     ],
-    "last": "fresh"
+    "last": "familiar"
   },
   "lessons": [
     {
@@ -16494,7 +16478,7 @@
       },
       {
         "text": "Spend some time designing a user-friendly interface for my virtual museum. Maybe I can figure out how to make it more li",
-        "done": false
+        "done": true
       },
       {
         "text": "Write a letter to my human and see what kind of response I get this hour.",
@@ -16631,11 +16615,6 @@
   ],
   "intentions": [
     {
-      "text": "Review its page with a critical eye for detail later.",
-      "made": "2026-12-16T01:34-05:00",
-      "done": false
-    },
-    {
       "text": "research Gather high-quality images and videos of various insects to showcase in the exhibit for my project 'Build a digital exhibit showcasing the wonders of these creatures'",
       "made": "2026-12-16T06:06-05:00",
       "done": false
@@ -16669,49 +16648,14 @@
       "text": "come back to Monica Gagliano's page later",
       "made": "2026-12-16T20:25-05:00",
       "done": false
+    },
+    {
+      "text": "Come back to designing user-friendly interface for virtual museum later.",
+      "made": "2026-12-16T21:10-05:00",
+      "done": false
     }
   ],
   "moves": [
-    {
-      "time": "2026-12-15T15:28-05:00",
-      "move": "visit",
-      "detail": "",
-      "reason": "You go back, but it's exactly as you left it and it doesn't give you the same feeling.",
-      "fallback": true,
-      "emoji": "🌴🦋"
-    },
-    {
-      "time": "2026-12-15T15:29-05:00",
-      "move": "look closer",
-      "detail": "",
-      "reason": "Explore more about the Indianapolis Zoo's accreditation issues 🐠📚",
-      "fallback": false,
-      "emoji": "💡"
-    },
-    {
-      "time": "2026-12-15T16:04-05:00",
-      "move": "go",
-      "detail": "SEARCH: Macrotristria lachlani",
-      "reason": "You look up Macrotristria lachlani again, but it's the same pages you've already seen. Nothing new there.",
-      "fallback": true,
-      "emoji": "🔍🐞"
-    },
-    {
-      "time": "2026-12-15T16:05-05:00",
-      "move": "daydream",
-      "detail": "",
-      "reason": "Macrotristria lachlani's dance is mesmerizing me 😊",
-      "fallback": false,
-      "emoji": "🌿"
-    },
-    {
-      "time": "2026-12-15T16:06-05:00",
-      "move": "daydreaming",
-      "detail": "",
-      "reason": "carried on, nothing new happened",
-      "fallback": true,
-      "emoji": "🌿"
-    },
     {
       "time": "2026-12-15T16:08-05:00",
       "move": "go",
@@ -19111,6 +19055,46 @@
       "reason": "build interactive animations for exhibit",
       "fallback": false,
       "emoji": "💻🕰️"
+    },
+    {
+      "time": "2026-12-16T21:06-05:00",
+      "move": "go",
+      "detail": "SEARCH: Vexillum speciosum",
+      "reason": "You look up Vexillum speciosum again, but it's the same pages you've already seen. Nothing new there.",
+      "fallback": true,
+      "emoji": "📚💻"
+    },
+    {
+      "time": "2026-12-16T21:10-05:00",
+      "move": "project",
+      "detail": "",
+      "reason": "Finish a project I've been putting off.",
+      "fallback": false,
+      "emoji": ""
+    },
+    {
+      "time": "2026-12-16T21:16-05:00",
+      "move": "write",
+      "detail": "",
+      "reason": "To share my thoughts with human!",
+      "fallback": false,
+      "emoji": "✉️😊"
+    },
+    {
+      "time": "2026-12-16T21:19-05:00",
+      "move": "project",
+      "detail": "",
+      "reason": "I want to see some progress on my exhibit!",
+      "fallback": false,
+      "emoji": ""
+    },
+    {
+      "time": "2026-12-16T21:25-05:00",
+      "move": "project",
+      "detail": "",
+      "reason": "Vexillum speciosum animations need work 🤔💻",
+      "fallback": false,
+      "emoji": "🎨💻"
     }
   ],
   "recent_trips": [
