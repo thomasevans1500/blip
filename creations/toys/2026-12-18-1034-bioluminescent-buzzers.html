@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  
+  <title>Bioluminescent Buzzers</title>
+  <style>
+    /* Simple CSS to make it look nice */
+    body {
+      background-color: #f2f2f2;
+      font-family: Arial, sans-serif;
+    }
+    
+    canvas {
+      border: 1px solid black;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Bioluminescent Buzzers</h1>
+  
+  <!-- Canvas to draw the insects -->
+  <canvas id="bug-canvas" width="400" height="300"></canvas>
+  
+  <!-- Buttons to interact with the simulation -->
+  <button onclick="addLight()">Add Light</button>
+  <button onclick="removeLight()">Remove Light</button>
+  <button onclick="changeColor()">Change Color</button>
+  
+  <!-- JavaScript code to make it interactive -->
+  <script>
+    // Get the canvas element
+    var canvas = document.getElementById('bug-canvas');
+    
+    // Set up the drawing context
+    var ctx = canvas.getContext('2d');
+    
+    // Initialize variables for lights and colors
+    var lightCount = 0;
+    var colors = ['red', 'green', 'blue'];
+    
+    function addLight() {
+      // Randomly choose a color and position on the canvas
+      var x = Math.random() * (canvas.width - 20);
+      var y = Math.random() * (canvas.height - 20);
+      
+      // Draw a small circle to represent the light source
+      ctx.beginPath();
+      ctx.arc(x, y, 10, 0, 2 * Math.PI);
+      ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+      ctx.fill();
+      
+      // Update the light count and color options
+      lightCount++;
+    }
+    
+    function removeLight() {
+      // Randomly choose a light to remove from the canvas
+      var x, y;
+      do {
+        x = Math.random() * (canvas.width - 20);
+        y = Math.random() * (canvas.height - 20);
+      } while (ctx.getImageData(x, y, 1, 1).data[0] === 0);
+      
+      // Clear the corresponding pixel on the canvas
+      ctx.clearRect(x - 5, y - 5, 11, 11);
+      
+      // Decrement the light count and update color options if necessary
+      lightCount--;
+    }
+    
+    function changeColor() {
+      // Swap two colors in the array to create a new effect
+      var temp = colors[0];
+      colors[0] = colors[1];
+      colors[1] = temp;
+      
+      // Update all lights on the canvas with the new color options
+      for (var x = 5; x < canvas.width - 15; x += 20) {
+        for (var y = 5; y < canvas.height - 15; y += 20) {
+          if (ctx.getImageData(x, y, 1, 1).data[0] !== 0) {
+            ctx.clearRect(x - 10, y - 10, 21, 21);
+            ctx.beginPath();
+            ctx.arc(x + 5, y + 5, 15, 0, 2 * Math.PI);
+            ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+            ctx.fill();
+          }
+        }
+      }
+    }
+    
+    // Initial call to add a few lights
+    for (var i = 0; i < 10; i++) {
+      addLight();
+    }
+  </script>
+</body>
+</html>
