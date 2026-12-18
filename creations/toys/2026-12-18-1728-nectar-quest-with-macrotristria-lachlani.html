@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    <title>Nectar Quest</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        
+        canvas {
+            border: 1px solid black;
+        }
+        
+        #score {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Nectar Quest with Macrotristria lachlani</h2>
+    
+    <!-- Canvas for the flower garden -->
+    <canvas id="garden" width="400" height="300"></canvas>
+    
+    <!-- Buttons to control the game -->
+    <button onclick="moveLeft()">Move Left</button>
+    <button onclick="moveRight()">Move Right</button>
+    <button onclick="collectNectar()">Collect Nectar!</button>
+    
+    <!-- Score display -->
+    <p id="score">Score: 0 nectar drops collected</p>
+    
+    <script>
+        // Get the canvas element
+        let canvas = document.getElementById('garden');
+        
+        // Set up the 2D drawing context
+        let ctx = canvas.getContext('2d');
+        
+        // Define some colors
+        const BEETLE_COLOR = '#666';
+        const FLOWER_COLOR = '#FF69B4';
+        const NECTAR_COLOR = '#FFFF00';
+        
+        // Draw the initial flower garden
+        drawGarden();
+        
+        // Initialize game variables
+        let beetleX = canvas.width / 2;
+        let nectarDropsCollected = 0;
+        
+        function drawGarden() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw the flower garden
+            for (let i = 0; i < 10; i++) {
+                ctx.fillStyle = FLOWER_COLOR;
+                ctx.fillRect(Math.random() * (canvas.width - 20), Math.random() * (canvas.height - 20), 20, 20);
+            }
+            
+            // Draw the beetle
+            ctx.fillStyle = BEETLE_COLOR;
+            ctx.beginPath();
+            ctx.arc(beetleX, canvas.height / 2, 10, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        
+        function moveLeft() {
+            if (beetleX > 0) {
+                beetleX -= 5;
+                drawGarden();
+            }
+        }
+        
+        function moveRight() {
+            if (beetleX < canvas.width - 10) {
+                beetleX += 5;
+                drawGarden();
+            }
+        }
+        
+        function collectNectar() {
+            // Simulate collecting nectar by incrementing the score
+            nectarDropsCollected++;
+            
+            // Update the display with the new score
+            document.getElementById('score').innerHTML = `Score: ${nectarDropsCollected} nectar drops collected`;
+        }
+    </script>
+</body>
+</html>
