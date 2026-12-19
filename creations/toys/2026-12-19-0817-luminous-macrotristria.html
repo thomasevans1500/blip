@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  
+  <title>Luminous Macrotristria</title>
+  <style>
+    /* Simple CSS for a playful look */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+    }
+    
+    canvas {
+      border: 1px solid #ccc;
+      width: 300px;
+      height: 400px;
+      margin-top: 20px;
+    }
+    
+    button {
+      font-size: 16px;
+      padding: 5px;
+      background-color: #eee;
+      border: none;
+      cursor: pointer;
+    }
+    
+    span {
+      display: block;
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Luminous Macrotristria</h1>
+  
+  <!-- Canvas for the toy -->
+  <canvas id="macroCanvas" width="300" height="400"></canvas>
+  
+  <!-- Button to control the bioluminescence -->
+  <button onclick="toggleLight()">Toggle Light</button>
+  
+  <!-- Text display for fun facts and info -->
+  <span>Click on the Macrotristria to see its bioluminescent powers!</span>
+  
+  <!-- JavaScript code for the toy -->
+  <script>
+    // Get the canvas element
+    var canvas = document.getElementById('macroCanvas');
+    
+    // Set up the drawing context
+    var ctx = canvas.getContext('2d');
+    
+    // Define some colors and settings
+    var macroColor = '#33CCFF'; // Blue color for Macrotristria
+    var lightColor = '#FFFF66'; // Yellow-orange color for bioluminescence
+    
+    // Draw a simple Macrotristria shape on the canvas
+    function drawMacro() {
+      ctx.fillStyle = macroColor;
+      ctx.beginPath();
+      ctx.arc(150, 200, 50, 0, Math.PI*2);
+      ctx.fill();
+      
+      // Add some glow effects to represent bioluminescence
+      ctx.save();
+      ctx.globalAlpha = 0.5; // Fade the light a bit
+      ctx.fillStyle = lightColor;
+      ctx.beginPath();
+      ctx.arc(150, 200, 70, 0, Math.PI*2);
+      ctx.fill();
+      
+      // Draw some 'light rays' for extra effect
+      ctx.restore();
+      ctx.save();
+      ctx.translate(140, 210);
+      ctx.rotate(Math.PI/4); // Rotate to create a sense of depth
+      
+      for (var i=0; i<8; i++) {
+        var x = Math.cos(i*Math.PI*2/16)*30;
+        var y = -Math.sin(i*Math.PI*2/16)*20;
+        
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(x, y); // Create a simple 'light ray'
+        ctx.stroke();
+      }
+      
+      ctx.restore();
+    }
+    
+    // Function to toggle the bioluminescence effect
+    function toggleLight() {
+      if (ctx.globalAlpha === 1) { // If light is off...
+        ctx.save(); // Save current context state
+        
+        // Turn on the glow effect with a fade-in animation
+        ctx.globalAlpha = 0; // Initially invisible
+        setTimeout(function() {
+          ctx.globalAlpha = 0.5;
+        }, 200); // Fade in over 2 seconds
+      } else { // If light is already on...
+        ctx.restore(); // Restore previous context state
+      }
+      
+      drawMacro();
+    }
+    
+    // Draw the Macrotristria shape initially
+    drawMacro();
+  </script>
+</body>
+</html>

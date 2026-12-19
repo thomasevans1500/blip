@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    <title>Macrotristria Marvels</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        
+        #canvas {
+            border: 1px solid black;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Macrotristria Marvels!</h2>
+    <p>Welcome to the magical world of Macrotristria lachlani! Click and play with their incredible wing animation techniques.</p>
+    
+    <canvas id="canvas" width="400" height="300"></canvas>
+
+    <script>
+        // Get the canvas element
+        var canvas = document.getElementById('canvas');
+        
+        // Set up the drawing context
+        var ctx = canvas.getContext('2d');
+        
+        // Define some colors
+        var background = '#f0f0f0';
+        var macrotristriaColor = '#8B9467'; // a lovely brown color
+        
+        // Draw the Macrotristria lachlani silhouette
+        function drawMacrotristria(x, y) {
+            ctx.fillStyle = macrotristriaColor;
+            ctx.beginPath();
+            ctx.arc(x + 50, y - 150, 30, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Add some wings!
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(x + 100, y - 120);
+            ctx.quadraticCurveTo(x + 150, y - 80, x + 200, y - 120);
+            ctx.stroke();
+        }
+        
+        // Draw the animation
+        function animate() {
+            var now = new Date().getTime();
+            var timeDiff = (now - start) / 1000; // in seconds
+            
+            // Move the Macrotristria lachlani along a curved path
+            var x = Math.sin(timeDiff * 2 + 3.14);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = background;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            drawMacrotristria(x * 150 - 100, 250); // adjust y position
+            
+            requestAnimationFrame(animate);
+        }
+        
+        var start = new Date().getTime();
+        animate();
+    </script>
+
+</body>
+</html>
