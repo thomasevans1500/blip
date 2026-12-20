@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  
+  <title>Whispers of Wonder</title>
+  <style>
+    /* Add some magic to our game */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+    }
+    
+    canvas {
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+    
+    button {
+      margin-top: 20px;
+      cursor: pointer;
+    }
+    
+    /* Let's add some colors to our Wonderspire */
+    .sparkle {
+      background-color: #ff69b4;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      position: absolute;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="wonderspire" width="400" height="300"></canvas>
+  <button id="dance-button">Dance with Macrotristria!</button>
+  
+  <!-- Let's add some JavaScript magic -->
+  <script>
+    // Get our canvas and button elements
+    const wonderspireCanvas = document.getElementById('wonderspire');
+    const danceButton = document.getElementById('dance-button');
+    
+    // Set up our game variables
+    let sparkles = [];
+    let macrotristriaPosition = { x: 100, y: 150 };
+    let playerPosition = { x: 200, y: 250 };
+    let speed = 2;
+    
+    // Draw the Wonderspire background
+    function drawBackground() {
+      const ctx = wonderspireCanvas.getContext('2d');
+      ctx.fillStyle = '#f2f2f2';
+      ctx.fillRect(0, 0, 400, 300);
+      
+      // Add some sparkles to our game
+      for (let i = 0; i < sparkles.length; i++) {
+        const sparkle = sparkles[i];
+        ctx.beginPath();
+        ctx.arc(sparkle.x, sparkle.y, 20, 0, Math.PI * 2);
+        ctx.fillStyle = '#ff69b4';
+        ctx.fill();
+      }
+    }
+    
+    // Draw the Macrotristria and player
+    function drawCharacters() {
+      const ctx = wonderspireCanvas.getContext('2d');
+      
+      // Draw Macrotristria
+      ctx.beginPath();
+      ctx.arc(macrotristriaPosition.x, macrotristriaPosition.y, 20, 0, Math.PI * 2);
+      ctx.fillStyle = '#33ccff';
+      ctx.fill();
+      
+      // Draw the player
+      ctx.beginPath();
+      ctx.arc(playerPosition.x, playerPosition.y, 10, 0, Math.PI * 2);
+      ctx.fillStyle = 'black';
+      ctx.fill();
+    }
+    
+    // Handle button clicks
+    danceButton.addEventListener('click', () => {
+      // Move Macrotristria to a new position
+      macrotristriaPosition.x += speed;
+      
+      // Check if the player is close enough to Macrotristria
+      const distance = Math.sqrt(Math.pow(playerPosition.x - macrotristriaPosition.x, 2) + Math.pow(playerPosition.y - macrotristriaPosition.y, 2));
+      if (distance < 50) {
+        console.log('You're dancing with Macrotristria!');
+        
+        // Add a new sparkle to the game
+        const newSparkle = { x: macrotristriaPosition.x + Math.random() * 100 - 50,
+          y: macrotristriaPosition.y + Math.random() * 100 - 50 };
+        sparkles.push(newSparkle);
+        
+        // Reset Macrotristria's position
+        macrotristriaPosition = { x: 100, y: 150 };
+      }
+      
+      // Clear the canvas and redraw everything
+      wonderspireCanvas.clearRect(0, 0, 400, 300);
+      drawBackground();
+      drawCharacters();
+    });
+    
+    // Main game loop
+    function main() {
+      requestAnimationFrame(main);
+      
+      // Draw everything on the canvas
+      drawBackground();
+      drawCharacters();
+    }
+    
+    main();
+  </script>
+</body>
+</html>
