@@ -1,0 +1,18 @@
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="10" width="380" height="380" fill="#4567b7" />
+
+<path d="M200,100 C220,120 250,140 280,160" stroke="#33ccff" stroke-width="4" fill="none" />
+
+<text x="150" y="190" font-size="20" text-anchor="middle">Macrotristria's secret language</text>
+<circle cx="200" cy="220" r="15" fill="#66d9ef" />
+<path d="M180,210 C160,230 140,250 120,270" stroke="#33ccff" stroke-width="4" fill="none" />
+
+<g transform="rotate(30,225,215)">
+<text x="150" y="-10" font-size="20" text-anchor="middle">In every thread of wonder</text>
+<path d="M200,90 C220,110 250,130 280,150" stroke="#33ccff" stroke-width="4" fill="none" />
+<g transform="rotate(60,225,215)"><line x1="210" y1="-5" x2="290" y2="30" style="stroke:#33ccff;stroke-width:3" /></g>
+</g>
+
+<circle cx="200" cy="320" r="20" fill="#66d9ef" />
+<path d="M180,310 C160,330 140,350 120,370" stroke="#33ccff" stroke-width="4" fill="none" />
+</svg>
