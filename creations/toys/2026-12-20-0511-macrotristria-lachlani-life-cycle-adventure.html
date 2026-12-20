@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    <title>Macrotristria Lachlani Life Cycle Adventure</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        
+        #life-cycle-container {
+            width: 400px;
+            height: 300px;
+            border: 1px solid black;
+            margin-top: 20px;
+        }
+        
+        .stage {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 150px;
+            border-radius: 10px;
+            background-color: #f2f2f2;
+        }
+        
+        .stage button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 18px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+        }
+        
+        .stage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Macrotristria Lachlani Life Cycle Adventure</h1>
+    
+    <!-- life cycle stages -->
+    <div id="life-cycle-container">
+        <div class="stage" style="background-color:#FF69B4;">
+            <button onclick="showStage(0)">Egg</button>
+            <img src="" width="100%" height="100%">
+        </div>
+        
+        <div class="stage" style="display:none;" id="egg-stage">
+            <button onclick="showStage(1)">Nymph 1</button>
+            <img src="" width="100%" height="100%">
+        </div>
+        
+        <div class="stage" style="background-color:#C9E4CA; display:none;" id="nymph-1-stage">
+            <button onclick="showStage(2)">Nymph 2</button>
+            <img src="" width="100%" height="100%">
+        </div>
+        
+        <div class="stage" style="display:none;" id="nymph-2-stage">
+            <button onclick="showStage(3)">Adult</button>
+            <img src="" width="100%" height="100%">
+        </div>
+        
+        <div class="stage" style="background-color:#FFC080; display:none;" id="adult-stage">
+            <button onclick="showStage(0)">Back to Egg!</button>
+            <img src="" width="100%" height="100%">
+        </div>
+    </div>
+
+    <script>
+        let stage = 0;
+        
+        function showStage(stageNum) {
+            const stages = document.querySelectorAll('.stage');
+            
+            for (let i = 0; i < stages.length; i++) {
+                if (i === stageNum) {
+                    stages[i].style.display = 'block';
+                    stages[stageNum].children[1].src = `images/${['egg', 'nymph-1', 'nymph-2', 'adult'][stageNum]}.png`;
+                } else {
+                    stages[i].style.display = 'none';
+                }
+            }
+            
+            this.stage = stageNum;
+        }
+    </script>
+</body>
+</html>
