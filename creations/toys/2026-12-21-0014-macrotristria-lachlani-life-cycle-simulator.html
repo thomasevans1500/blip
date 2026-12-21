@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    <title>Macrotristria Lachlani Life Cycle Simulator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        #life-cycle-simulator {
+            width: 400px;
+            height: 300px;
+            border: 1px solid black;
+            margin-top: 20px;
+        }
+        
+        button {
+            background-color: lightblue;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        #life-cycle-simulator canvas {
+            width: 100%;
+            height: 90%;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Macrotristria Lachlani Life Cycle Simulator</h1>
+    
+    <div id="life-cycle-simulator">
+        <!-- Canvas for the life cycle simulation -->
+        <canvas></canvas>
+        
+        <!-- Buttons to control the simulation -->
+        <button id="egg-button">Lay Egg</button>
+        <button id="larva-button">Hatch Larva</button>
+        <button id="pupa-button">Form Pupa</button>
+        <button id="adult-button">Become Adult</button>
+        
+    </div>
+
+    <script>
+        // Get the canvas and buttons
+        const canvas = document.querySelector('canvas');
+        const eggButton = document.getElementById('egg-button');
+        const larvaButton = document.getElementById('larva-button');
+        const pupaButton = document.getElementById('pupa-button');
+        const adultButton = document.getElementById('adult-button');
+
+        // Set up the canvas and its drawing context
+        const ctx = canvas.getContext('2d');
+        
+        let currentStage = 'egg';  // Start with egg stage
+
+        // Draw the initial egg on the canvas
+        drawEgg();
+
+        // Add event listeners to the buttons
+        eggButton.addEventListener('click', () => {
+            if (currentStage === 'adult') {
+                alert("Back to beginning!");
+                currentStage = 'egg';
+            }
+            drawEgg();
+            console.log('Laid an egg!');
+        });
+
+        larvaButton.addEventListener('click', () => {
+            if (currentStage !== 'pupa' && currentStage !== 'larva') {
+                hatchLarva();
+                console.log('Hatched a larva!');
+            } else {
+                alert("Already in this stage!");
+            }
+        });
+
+        pupaButton.addEventListener('click', () => {
+            if (currentStage === 'larva') {
+                formPupa();
+                console.log('Formed a pupa!');
+            } else {
+                alert("Not ready yet!");
+            }
+        });
+
+        adultButton.addEventListener('click', () => {
+            if (currentStage === 'pupa') {
+                becomeAdult();
+                console.log('Become an adult!');
+            } else {
+                alert("Not quite there yet!");
+            }
+        });
+
+        // Function to draw the egg
+        function drawEgg() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'lightblue';
+            ctx.beginPath();
+            ctx.arc(canvas.width / 2, canvas.height / 2, 50, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // Function to hatch the larva
+        function hatchLarva() {
+            drawLarva();
+        }
+
+        function drawLarva() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'green';
+            ctx.beginPath();
+            ctx.arc(canvas.width / 2, canvas.height / 2 + 20, 50, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // Function to form the pupa
+        function formPupa() {
+            drawPupa();
+        }
+
+        function drawPupa() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'brown';
+            ctx.beginPath();
+            ctx.arc(canvas.width / 2 + 10, canvas.height / 2 - 20, 60, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // Function to become an adult
+        function becomeAdult() {
+            drawAdult();
+        }
+
+        function drawAdult() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'black';
+            ctx.beginPath();
+            ctx.arc(canvas.width / 2 + 30, canvas.height / 2 - 40, 70, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    </script>
+</body>
+</html>

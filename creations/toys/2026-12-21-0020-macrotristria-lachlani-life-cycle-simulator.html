@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    <title>Macrotristria Lachlani Life Cycle Simulator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        
+        #game-container {
+            margin-top: 20px;
+            width: 400px;
+            height: 300px;
+            border: 1px solid black;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="life-cycle-canvas" width="400" height="200"></canvas>
+        <button onclick="initLifeCycle()">Start Life Cycle</button>
+        <p>Days passed: 0/20</p>
+    </div>
+
+    <script>
+        let lifeCycle = [];
+        let currentDay = 0;
+        
+        function initLifeCycle() {
+            currentDay = 0;
+            drawLifeCycle();
+        }
+        
+        function drawLifeCycle() {
+            const canvas = document.getElementById('life-cycle-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Draw Macrotristria lachlani at different stages of life
+            for (let i = 0; i < currentDay + 1; i++) {
+                if (i === 0) { // Egg stage
+                    ctx.fillStyle = 'blue';
+                    ctx.beginPath();
+                    ctx.arc(50, 100, 10, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (i < 5) { // Larval stage
+                    ctx.fillStyle = 'green';
+                    ctx.beginPath();
+                    ctx.arc((currentDay - i + 1) * 30, 150, 20, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (i < 10) { // Pupal stage
+                    ctx.fillStyle = 'yellow';
+                    ctx.beginPath();
+                    ctx.arc(currentDay - i + 11, 100, 15, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillStyle = 'brown';
+                    ctx.beginPath();
+                    ctx.arc(200, currentDay - i + 10, 5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            
+            // Update display
+            document.getElementById('life-cycle-canvas').style.display = '';
+            const daysPassedText = document.querySelector('p');
+            daysPassedText.textContent = `Days passed: ${currentDay + 1}/20`;
+        }
+        
+        function updateLifeCycle() {
+            currentDay++;
+            if (currentDay < 20) {
+                drawLifeCycle();
+                setTimeout(updateLifeCycle, 1000); // Simulate one day passing every second
+            } else {
+                alert('End of life cycle!');
+            }
+        }
+    </script>
+</body>
+</html>
