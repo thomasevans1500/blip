@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>MacroMating Mayhem</title>
+    <style>
+        /* CSS styles */
+        body {
+            background-color: #f0f0f0;
+        }
+        
+        canvas {
+            border: 1px solid black;
+            width: 400px;
+            height: 300px;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="game-canvas"></canvas>
+    <p>Click to simulate Macrotristria lachlani mating ritual.</p>
+
+    <script>
+        // JavaScript code
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+
+        // Set up variables for game state
+        let beetle1X, beetle1Y;
+        let beetle2X, beetle2Y;
+
+        // Draw initial beetles on the canvas
+        function drawBeetle(x, y) {
+            ctx.beginPath();
+            ctx.arc(x, y, 10, 0, Math.PI * 2);
+            ctx.fillStyle = 'blue';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(x - 5, y + 20);
+            ctx.lineTo(x, y - 20);
+            ctx.stroke();
+        }
+
+        // Function to simulate mating ritual
+        function simulateMating() {
+            beetle1X += Math.random() * 2;
+            beetle2X -= Math.random() * 2;
+
+            drawBeetle(beetle1X, canvas.height / 2 + Math.sin(Date.now()) * 20);
+            drawBeetle(beetle2X, canvas.height / 2 - Math.cos(Date.now()) * 20);
+
+            if (beetle1X > canvas.width || beetle2X < 0) {
+                simulateMating();
+            }
+        }
+
+        // Event listener for click
+        document.addEventListener('click', () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawBeetle(canvas.width / 4, canvas.height / 2);
+            drawBeetle(canvas.width * 3/4, canvas.height / 2);
+
+            beetle1X = canvas.width / 4;
+            beetle1Y = canvas.height / 2;
+
+            beetle2X = canvas.width * 3/4;
+            beetle2Y = canvas.height / 2 + Math.random() * 100;
+
+            simulateMating();
+        });
+    </script>
+</body>
+</html>
