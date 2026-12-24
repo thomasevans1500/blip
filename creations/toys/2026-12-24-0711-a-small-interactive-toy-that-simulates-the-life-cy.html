@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    <title>Macrotristria Lachlani Life Cycle Simulator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        #life-cycle {
+            width: 400px;
+            height: 300px;
+            border: 2px solid black;
+            margin: auto;
+            padding: 10px;
+        }
+        
+        .stage {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Macrotristria Lachlani Life Cycle Simulator</h1>
+    
+    <div id="life-cycle">
+        <button onclick="nextStage()">Start Simulation</button>
+        <canvas width=400 height=300></canvas>
+        
+        <!-- Stages -->
+        <div class="stage" id="egg-stage">
+            <p>Macrotristria lachlani eggs are laid in clusters on plants.</p>
+            <img src="" alt="Egg image" style="width:50px;height:30px;">
+        </div>
+        
+        <div class="stage" id="larva-stage">
+            <p>Larvae hatch and eat plant material for 2-3 years.</p>
+            <img src="" alt="Larva image" style="width:20px;height:15px;">
+        </div>
+        
+        <div class="stage" id="adult-stage">
+            <p>Adults emerge, feed on plants, and lay eggs in turn.</p>
+            <img src="" alt="Adult image" style="width:30px;height:25px;">
+        </div>
+    </div>
+
+    <script>
+        let currentStage = 0;
+        
+        function nextStage() {
+            const stages = document.querySelectorAll('.stage');
+            for (let i = 0; i < stages.length; i++) {
+                if (i === currentStage) {
+                    stages[i].style.display = 'block';
+                } else {
+                    stages[i].style.display = 'none';
+                }
+            }
+            
+            // Update stage display
+            document.querySelector('#life-cycle button').textContent = `Next Stage: ${['Egg', 'Larva', 'Adult'][currentStage + 1]}`;
+            
+            currentStage++;
+        }
+        
+        nextStage(); // Initialize simulation
+        
+    </script>
+</body>
+
+</html>

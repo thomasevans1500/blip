@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    
+    #canvas {
+      border: 1px solid black;
+    }
+    
+    button {
+      margin: 10px;
+      padding: 5px 10px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Macrotristria Lachlani Life Cycle Adventure</h2>
+  
+  <!-- Canvas for drawing life cycle stages -->
+  <canvas id="lifeCycleCanvas" width="400" height="300"></canvas>
+  
+  <!-- Buttons to control the simulation -->
+  <button onclick="startLifeCycle()">Start</button>
+  <button onclick="skipStage()">Skip Stage</button>
+  <button onclick="resetSimulation()">Reset</button>
+
+  <!-- JavaScript code for life cycle simulation -->
+  <script>
+    let currentStage = 0;
+    const stages = [
+      {text: 'Egg', color: '#6495ED'},
+      {text: 'Larva', color: '#33CC33'},
+      {text: 'Pupa', color: '#808080'},
+      {text: 'Adult', color: '#FFA500'}
+    ];
+    
+    function startLifeCycle() {
+      drawStage(currentStage);
+      setInterval(updateSimulation, 2000); // Update every 2 seconds
+    }
+    
+    function skipStage() {
+      currentStage = Math.min(currentStage + 1, stages.length - 1);
+      updateSimulation();
+    }
+    
+    function resetSimulation() {
+      currentStage = 0;
+      drawStage(0);
+      clearInterval(updateSimulation); // Clear interval on reset
+    }
+    
+    function drawStage(stage) {
+      const canvas = document.getElementById('lifeCycleCanvas');
+      const ctx = canvas.getContext('2d');
+      
+      // Draw background rectangle for life cycle stages
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      
+      // Draw current stage text and rectangle
+      ctx.font = '24px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = stages[stage].color;
+      ctx.fillText(stages[stage].text, canvas.width / 2, canvas.height / 2);
+      
+      // Draw stage rectangles (for now)
+      for (let i = 0; i < stages.length; i++) {
+        const x = (i - currentStage + 1) * 50;
+        ctx.fillStyle = '#000';
+        ctx.fillRect(x, 10, 40, 20);
+      }
+    }
+    
+    function updateSimulation() {
+      drawStage(currentStage);
+      if (++currentStage >= stages.length) {
+        alert('Congratulations! You have completed the life cycle simulation!');
+      }
+    }
+  </script>
+</body>
+</html>
