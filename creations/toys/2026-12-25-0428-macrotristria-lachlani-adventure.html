@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  
+  <title>Macrotristria Lachlani Adventure</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    
+    #game-container {
+      width: 400px;
+      height: 300px;
+      margin: auto;
+    }
+    
+    canvas {
+      border: 1px solid black;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="game-container">
+    <h2>Macrotristria Lachlani Adventure</h2>
+    <canvas id="cicada-canvas" width="400" height="300"></canvas>
+    <button id="start-button">Start!</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('cicada-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let cicadas = [];
+    let currentCicada;
+    let score = 0;
+
+    function startGame() {
+      for (let i = 0; i < 10; i++) {
+        cicadas.push({x: Math.random() * 400, y: Math.random() * 300});
+      }
+      currentCicada = {x: 200, y: 150};
+      score = 0;
+    }
+
+    function drawGame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < cicadas.length; i++) {
+        ctx.beginPath();
+        ctx.arc(cicadas[i].x, cicadas[i].y, 10, 0, Math.PI * 2);
+        ctx.fillStyle = 'green';
+        ctx.fill();
+      }
+      ctx.save();
+      ctx.translate(currentCicada.x, currentCicada.y);
+      ctx.rotate(Math.atan(200/100));
+      ctx.beginPath();
+      ctx.arc(0, 0, 10, 0, Math.PI * 2);
+      ctx.fillStyle = 'blue';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    document.getElementById('start-button').addEventListener('click', startGame);
+
+    setInterval(drawGame, 16);
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      for (let i = 0; i < cicadas.length; i++) {
+        if (Math.hypot(x - cicadas[i].x, y - cicadas[i].y) < 10) {
+          score++;
+          currentCicada.x = Math.random() * 400;
+          currentCicada.y = Math.random() * 300;
+          return;
+        }
+      }
+
+      if (Math.hypot(x - currentCicada.x, y - currentCicada.y) < 10) {
+        score++;
+        currentCicada.x = Math.random() * 400;
+        currentCicada.y = Math.random() * 300;
+      } else {
+        alert(`Game Over! Your score is ${score}.`);
+        startGame();
+      }
+    });
+  </script>
+</body>
+</html>

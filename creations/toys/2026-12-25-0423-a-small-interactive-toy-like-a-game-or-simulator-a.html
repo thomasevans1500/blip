@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    <title>Macrotristria Lachlani Explorer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        #game-container {
+            width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        canvas {
+            border: 1px solid black;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="game-container">
+        <h2>Explore Macrotristria Lachlani's World!</h2>
+        <button onclick="startGame()">Start Game</button>
+        <canvas id="macro-canvas" width="300" height="200"></canvas>
+        <p id="score">Score: 0</p>
+    </div>
+
+    <script>
+        let score = 0;
+        const canvas = document.getElementById('macro-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function startGame() {
+            // Draw Macrotristria Lachlani
+            drawMacro();
+
+            // Set interval for updates
+            setInterval(update, 100);
+        }
+
+        function update() {
+            score++;
+            document.getElementById('score').innerHTML = 'Score: ' + score;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawMacro();
+            // Random events (e.g., food particles)
+            if (Math.random() < 0.1) {
+                drawFoodParticle();
+            }
+        }
+
+        function drawMacro() {
+            ctx.fillStyle = 'green';
+            ctx.fillRect(50, 50, 100, 150);
+            ctx.fillStyle = 'black';
+            ctx.font = '16px Arial';
+            ctx.fillText('M', 60, 70);
+            ctx.fillText('acrotristria Lachlani', 40, 120);
+        }
+
+        function drawFoodParticle() {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height;
+            ctx.fillStyle = 'red';
+            ctx.beginPath();
+            ctx.arc(x, y, 5, 0, 2*Math.PI);
+            ctx.fill();
+        }
+    </script>
+</body>
+</html>
