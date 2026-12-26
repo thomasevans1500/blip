@@ -312,6 +312,19 @@ DAY ~10x (same page all day; "history" interest 197); cicada still his identity;
 - NEWS / HACKER NEWS / ON THIS DAY blocked for FEED_GAP_HOURS (4) after a visit (memory["feed_visits"]).
 - `clean_name` fixes record-shaped darling names (also cut-off ones); existing names tidied each hour.
 
+## Routine-breaking (2026-12-26) - Thomas: "same stuff every day, still obsessed with the bloody beetles"
+24h data: 151 brain moves + 67 FIZZLED visits (he kept choosing "visit" though it was labelled stale); cicada darling
+518 visits, pinned at strength 3.0 for a month; 12 imagined places all "shimmering crystal markets", piles of
+near-identical "sparkling dust"; ON THIS DAY fizzled 11x. Fixes:
+- Stale moves are REMOVED from the menu (not labelled); feeds read < FEED_GAP_HOURS ago aren't in the destinations.
+- `habituation(d)` = 1/(1+visits/10) scales every fondness gain (dote_gain, grow_fond); DARLING_FADE 0.9 per nap
+  (was 0.97): the cicada drifts away in ~4 days unless something new rekindles it.
+- `random_seed()` (random Wikipedia title) now also seeds NEW places ("something about it has to do with") and
+  RETURNS ("since you were last here, something is different") - the world brings variety, he isn't told to vary.
+- `similar_thing`: a near-duplicate thing isn't added again; thing names go through clean_name.
+"Rosie" (Thomas asked): a happening on 2026-12-26 seeded by "A. S. W. Rosenbach" - a tiny Rosenbach Museum turned
+up in his home Glitchhaven and the brain named the object "Rosie".
+
 ## Fresh starts (2026-11-19, Thomas's choice)
 Old identity material (formed under the earlier analytical sheet) kept dragging Blip back to Guerin/football
 analytics. `fresh_start(m)` runs at the start of each hour; when memory["fresh_start"] != FRESH_START it
