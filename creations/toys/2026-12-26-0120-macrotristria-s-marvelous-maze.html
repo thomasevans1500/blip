@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    <title>Macrotristria's Marvelous Maze</title>
+    <style>
+        body {
+            background-color: #f2f2f2;
+            font-family: Arial, sans-serif;
+        }
+        
+        canvas {
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="maze" width="400" height="300"></canvas>
+    
+    <script>
+        const ctx = document.getElementById('maze').getContext('2d');
+        let x, y;
+        
+        function drawMaze() {
+            ctx.clearRect(0, 0, 400, 300);
+            
+            // Draw wiggly lines
+            for (let i = 0; i < 10; i++) {
+                const xOff = Math.random() * 20 - 10;
+                const yOff = Math.random() * 20 - 10;
+                
+                ctx.beginPath();
+                ctx.moveTo(x + xOff, y);
+                ctx.lineTo(x + (xOff + Math.sin(i) * 50), y + 30);
+                ctx.strokeStyle = `hsl(${i}, 100%, ${Math.random() * 50 + 50}%)`;
+                ctx.stroke();
+            }
+            
+            // Draw colorful creatures
+            for (let i = 0; i < 10; i++) {
+                const size = Math.random() * 20;
+                const xOff = Math.random() * 100 - 50;
+                const yOff = Math.random() * 50 - 25;
+                
+                ctx.beginPath();
+                ctx.arc(x + xOff, y + yOff, size, 0, 2 * Math.PI);
+                ctx.fillStyle = `hsl(${Math.floor(Math.random() * 360)}, ${Math.random() * 100}%, ${Math.random() * 90 + 10}%)`;
+                ctx.fill();
+            }
+        }
+        
+        x = document.getElementById('maze').clientWidth / 2;
+        y = document.getElementById('maze').clientHeight - 20;
+        
+        drawMaze();
+        
+        // Handle user input
+        const mouseMoveHandler = (e) => {
+            if (Math.abs(e.clientX - x) < Math.random() * 10 + 5 && Math.abs(e.clientY - y) < Math.random() * 10 + 5) {
+                ctx.clearRect(0, 0, 400, 300);
+                
+                drawMaze();
+                
+                // Add some fun particle effects
+                for (let i = 0; i < 20; i++) {
+                    const xOff = e.clientX - document.getElementById('maze').clientWidth / 2;
+                    const yOff = e.clientY - document.getElementById('maze').clientHeight + 20;
+                    
+                    ctx.beginPath();
+                    ctx.arc(x + Math.random() * 10, y + Math.random() * 10, i + 1, 0, 2 * Math.PI);
+                    ctx.fillStyle = `hsl(${Math.floor(Math.random() * 360)}, ${Math.random() * 100}%, ${Math.random() * 90 + 10}%)`;
+                    ctx.fill();
+                }
+            } else {
+                drawMaze();
+            }
+        };
+        
+        document.addEventListener('mousemove', mouseMoveHandler);
+    </script>
+</body>
+</html>
