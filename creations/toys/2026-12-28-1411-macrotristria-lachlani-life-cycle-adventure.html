@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    <title>Macrotristria Lachlani Life Cycle Adventure</title>
+    <style>
+        /* Simple styling to make it look decent */
+        canvas {
+            border: 1px solid #ccc;
+            background-color: #f2f2f2;
+        }
+        
+        button {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Macrotristria Lachlani Life Cycle Adventure</h1>
+    <canvas id="life-cycle" width="400" height="300"></canvas>
+    <button id="egg-button">Lay Egg!</button>
+    <button id="larva-button">Hatch Larva!</button>
+    <script>
+        // Get the canvas element
+        var canvas = document.getElementById('life-cycle');
+        
+        // Set up the drawing context
+        var ctx = canvas.getContext('2d');
+        
+        // Define some colors and shapes for our beetles
+        var colors = ['#ff0000', '#00ff00', '#0000ff'];
+        var beetleShapes = ['circle', 'square', 'triangle'];
+        
+        // Function to draw a new egg
+        function drawEgg() {
+            ctx.beginPath();
+            ctx.arc(Math.random() * 300, Math.random() * 200, 20, 0, 2 * Math.PI);
+            ctx.fillStyle = colors[0];
+            ctx.fill();
+        }
+        
+        // Function to draw a larva
+        function drawLarva(x, y) {
+            ctx.beginPath();
+            if (Math.random() < 0.5) {
+                ctx.moveTo(x + 10, y - 20);
+                ctx.lineTo(x - 20, y + 30);
+                ctx.fillStyle = colors[1];
+            } else {
+                ctx.fillRect(x - 25, y - 15, 50, 20);
+                ctx.fillStyle = colors[2];
+            }
+        }
+        
+        // Function to draw an adult beetle
+        function drawBeetle(x, y) {
+            var shapeIndex = Math.floor(Math.random() * 3);
+            ctx.beginPath();
+            if (beetleShapes[shapeIndex] === 'circle') {
+                ctx.arc(x + 20, y - 10, 30, 0, 2 * Math.PI);
+            } else if (beetleShapes[shapeIndex] === 'square') {
+                ctx.fillRect(x - 25, y - 15, 50, 20);
+            } else {
+                ctx.moveTo(x + 15, y - 10);
+                ctx.lineTo(x + 30, y + 5);
+                ctx.lineTo(x - 15, y + 5);
+                ctx.closePath();
+            }
+            ctx.fillStyle = colors[shapeIndex];
+        }
+        
+        // Function to draw the current stage
+        function drawStage() {
+            if (stage === 'egg') {
+                drawEgg();
+            } else if (stage === 'larva') {
+                for (var i = 0; i < 5; i++) {
+                    var x = Math.random() * 300;
+                    var y = Math.random() * 200;
+                    drawLarva(x, y);
+                }
+            } else if (stage === 'adult') {
+                drawBeetle(Math.floor(Math.random() * 300), Math.floor(Math.random() * 200));
+            }
+        }
+        
+        // Initial stage
+        var stage = 'egg';
+        
+        // Draw the initial egg
+        drawEgg();
+        
+        // Add event listeners for button clicks
+        document.getElementById('egg-button').addEventListener('click', function() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stage = 'larva';
+            drawStage();
+        });
+        
+        document.getElementById('larva-button').addEventListener('click', function() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stage = 'adult';
+            drawStage();
+        });
+    </script>
+</body>
+</html>
