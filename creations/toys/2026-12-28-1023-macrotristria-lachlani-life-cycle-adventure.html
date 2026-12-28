@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    <title>Macrotristria Lachlani Life Cycle Adventure</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        
+        #life-cycle {
+            position: relative;
+            width: 400px;
+            height: 300px;
+            border: 1px solid black;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Macrotristria Lachlani Life Cycle Adventure</h2>
+    <div id="life-cycle">
+        <canvas id="stage" width="400" height="300"></canvas>
+        <button id="egg-button">Lay Egg!</button>
+        <button id="larva-button">Hatch Larva!</button>
+        <button id="pupa-button">Enter Pupa Stage!</button>
+        <button id="adult-button">Become Adult!</button>
+    </div>
+
+    <script>
+        let stage = document.getElementById('stage');
+        let ctx = stage.getContext('2d');
+
+        function drawEgg() {
+            ctx.fillStyle = 'brown';
+            ctx.beginPath();
+            ctx.arc(200, 150, 50, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.font = "24px Arial";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillStyle = "white";
+            ctx.fillText("Egg", 200, 170);
+        }
+
+        function drawLarva() {
+            ctx.fillStyle = 'green';
+            ctx.beginPath();
+            ctx.arc(220, 120, 30, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.font = "24px Arial";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillStyle = "black";
+            ctx.fillText("Larva", 220, 140);
+        }
+
+        function drawPupa() {
+            ctx.fillStyle = 'gray';
+            ctx.beginPath();
+            ctx.arc(180, 80, 40, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.font = "24px Arial";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillStyle = "white";
+            ctx.fillText("Pupa", 180, 100);
+        }
+
+        function drawAdult() {
+            ctx.fillStyle = 'blue';
+            ctx.beginPath();
+            ctx.arc(260, 60, 50, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.font = "24px Arial";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillStyle = "white";
+            ctx.fillText("Adult", 260, 80);
+        }
+
+        let currentStage = 'egg';
+
+        document.getElementById('egg-button').addEventListener('click', () => {
+            drawEgg();
+            stage.style.backgroundImage = '';
+        });
+
+        document.getElementById('larva-button').addEventListener('click', () => {
+            ctx.clearRect(0, 0, stage.width, stage.height);
+            drawLarva();
+            currentStage = 'larva';
+        });
+
+        document.getElementById('pupa-button').addEventListener('click', () => {
+            ctx.clearRect(0, 0, stage.width, stage.height);
+            drawPupa();
+            currentStage = 'pupa';
+        });
+
+        document.getElementById('adult-button').addEventListener('click', () => {
+            ctx.clearRect(0, 0, stage.width, stage.height);
+            drawAdult();
+            currentStage = 'adult';
+        });
+    </script>
+</body>
+</html>
