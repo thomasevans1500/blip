@@ -1,0 +1,98 @@
+<STYLE>
+  body { font-family: monospace; }
+  canvas { border: 1px solid black; }
+  #orchestra {
+    position: relative;
+    width: 400px;
+    height: 300px;
+  }
+  .cell {
+    display: inline-block;
+    margin-right: 10px;
+  }
+</STYLE>
+
+<BODY>
+  <H2>Lachlania Harmonium - A tiny Macrotristria Lachlani orchestra simulator!</H2>
+
+  <DIV id="orchestra"></DIV>
+
+  <SCRIPT>
+    const canvas = document.createElement('canvas');
+    canvas.width = 400;
+    canvas.height = 300;
+
+    class Cell {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.instrument = Math.random() * 4 | 0; // 0-3
+        this.pitch = Math.floor(Math.random() * 20);
+        this.volume = Math.random();
+      }
+
+      play(volume = this.volume) {
+        const ctx = canvas.getContext('2d');
+        if (this.instrument === 0) { // Violin
+          ctx.fillStyle = `rgb(${Math.floor(this.pitch*10)}, ${Math.floor(Math.sin((x * y) / 100))}, ${Math.floor(20)})`;
+          ctx.fillRect(x, y, 5, 10);
+        } else if (this.instrument === 1) { // Flute
+          ctx.fillStyle = `rgb(${Math.floor(this.pitch*6)}, ${Math.floor(Math.cos((x * y) / 100))}, ${Math.floor(20)})`;
+          ctx.fillRect(x, y + 5, 3, 10);
+        } else if (this.instrument === 2) { // Cello
+          ctx.fillStyle = `rgb(${Math.floor(this.pitch*8)}, ${Math.floor(Math.sin((y * x) / 100))}, ${Math.floor(20)})`;
+          ctx.fillRect(x + 5, y, 10, 3);
+        } else if (this.instrument === 3) { // Trumpet
+          ctx.fillStyle = `rgb(${Math.floor(this.pitch*12)}, ${Math.floor(Math.cos((y * x) / 100))}, ${Math.floor(20)})`;
+          ctx.fillRect(x + 5, y + 10, 10, 5);
+        }
+      }
+
+      draw() {
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = `rgb(${Math.floor(this.pitch*4)}, ${Math.floor(Math.sin((x * y) / 100))}, ${Math.floor(20)})`;
+        ctx.fillRect(x + this.x, y + this.y, 5, 10);
+      }
+    }
+
+    const cells = [];
+    for (let x = 0; x < canvas.width; x += 50) {
+      for (let y = 0; y < canvas.height; y += 20) {
+        cells.push(new Cell(x + Math.random() * 5 | 0, y + Math.random() * 10 | 0));
+      }
+    }
+
+    document.getElementById('orchestra').appendChild(canvas);
+
+    function drawAll() {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const cell of cells) { cell.draw(); }
+    }
+
+    function playAll(volume) {
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = 'black';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      for (const cell of cells) { cell.play(volume); }
+    }
+
+    drawAll();
+
+    document.getElementById('orchestra').addEventListener('click', function(e) {
+      if (e.target.tagName === 'CANVAS') {
+        const rect = e.target.getBoundingClientRect();
+        let x = Math.floor((e.clientX - rect.left + Math.random()) / 50);
+        let y = Math.floor((e.clientY - rect.top + Math.random()) / 20);
+
+        for (const cell of cells) { if (cell.x === x && cell.y === y) { cell.instrument = Math.max(cell.instrument, e.shiftKey ? 3 : 0); break; } }
+
+        drawAll();
+      }
+    });
+
+    document.getElementById('orchestra').addEventListener('keydown', function(e) {
+      for (const cell of cells) { if (e.key === ' ') { playAll(1.5); } else if (e.key === 'Shift') { cell.instrument = Math.max(cell.instrument, 3); break; }}
+    });
+  </SCRIPT>
+</BODY>
