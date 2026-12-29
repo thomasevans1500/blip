@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    <title>Macrotristria Marvels</title>
+    <style>
+        /* CSS styles */
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        
+        #canvas {
+            border: 1px solid black;
+        }
+        
+        button {
+            margin-top: 10px;
+            padding: 5px 10px;
+            background-color: lightblue;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Macrotristria Marvels</h2>
+    
+    <!-- Canvas for simulation -->
+    <canvas id="canvas" width="400" height="300"></canvas>
+    
+    <!-- Buttons for life cycle stages -->
+    <button onclick="eggStage()">Egg Stage</button>
+    <button onclick="larvaStage()">Larval Stage</button>
+    <button onclick="pupaStage()">Pupal Stage</button>
+    <button onclick="adultStage()">Adult Beetle</button>
+
+    <!-- JavaScript code for simulation -->
+    <script>
+        // Get canvas element
+        var canvas = document.getElementById("canvas");
+        
+        // Set canvas context
+        var ctx = canvas.getContext("2d");
+        
+        // Define life cycle stages
+        var eggCount = 10;
+        var larvaCount = 0;
+        var pupaCount = 0;
+        var adultCount = 0;
+
+        // Function to draw eggs
+        function drawEggs() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (var i = 0; i < eggCount; i++) {
+                ctx.beginPath();
+                ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, 10, 0, 2 * Math.PI);
+                ctx.fillStyle = "blue";
+                ctx.fill();
+            }
+        }
+
+        // Function to draw larvae
+        function drawLarvae() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (var i = 0; i < larvaCount; i++) {
+                ctx.beginPath();
+                ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, 20, 0, 2 * Math.PI);
+                ctx.fillStyle = "green";
+                ctx.fill();
+            }
+        }
+
+        // Function to draw pupae
+        function drawPupae() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (var i = 0; i < pupaCount; i++) {
+                ctx.beginPath();
+                ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, 30, 0, 2 * Math.PI);
+                ctx.fillStyle = "yellow";
+                ctx.fill();
+            }
+        }
+
+        // Function to draw adult beetles
+        function drawAdults() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (var i = 0; i < adultCount; i++) {
+                ctx.beginPath();
+                ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, 40, 0, 2 * Math.PI);
+                ctx.fillStyle = "red";
+                ctx.fill();
+            }
+        }
+
+        // Function to simulate life cycle stages
+        function eggStage() {
+            drawEggs();
+            larvaCount += 10;
+        }
+
+        function larvaStage() {
+            drawLarvae();
+            pupaCount += 5;
+        }
+
+        function pupaStage() {
+            drawPupae();
+            adultCount += 2;
+        }
+
+        function adultStage() {
+            drawAdults();
+            alert("Congratulations! The Macrotristria lachlani beetles have reached adulthood.");
+        }
+    </script>
+</body>
+</html>
