@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Macrotristria Lachlani Safari</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        
+        canvas {
+            border: 1px solid black;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Macrotristria Lachlani Safari</h2>
+    <canvas id="safari-canvas" width="400" height="300"></canvas>
+    
+    <script>
+        let canvas = document.getElementById('safari-canvas');
+        let ctx = canvas.getContext('2d');
+        
+        // Draw a background with some hills and trees
+        function drawBackground() {
+            ctx.fillStyle = '#32CD32';
+            ctx.fillRect(0, 0, 400, 300);
+            
+            ctx.fillStyle = 'brown';
+            ctx.beginPath();
+            ctx.arc(200, 50, 100, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.fillStyle = 'green';
+            ctx.fillRect(150, 250, 100, 20);
+        }
+        
+        // Draw a Macrotristria lachlani beetle
+        function drawBeetle(x, y) {
+            ctx.fillStyle = '#00008B';
+            ctx.beginPath();
+            ctx.arc(x, y, 10, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.fillStyle = 'yellow';
+            ctx.fillRect(x - 5, y + 20, 10, 5);
+        }
+        
+        // Animate the beetle moving around
+        function animate() {
+            drawBackground();
+            let beetleX = canvas.width / 2;
+            let beetleY = canvas.height / 2;
+            
+            if (beetleX > 0 && beetleX < canvas.width) {
+                ctx.clearRect(beetleX - 10, beetleY - 5, 20, 15);
+                
+                // Move the beetle
+                beetleX += Math.sin(Date.now() * 0.001) * 2;
+            }
+            
+            drawBeetle(beetleX, beetleY);
+        }
+        
+        animate();
+    </script>
+</body>
+
+</html>
