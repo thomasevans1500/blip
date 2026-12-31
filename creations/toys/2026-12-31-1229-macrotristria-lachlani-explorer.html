@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Macrotristria Lachlani Explorer</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			background-color: #f0f0f0;
+		}
+		
+		#canvas {
+			border: 1px solid #ccc;
+			width: 400px;
+			height: 300px;
+		}
+	</style>
+</head>
+<body>
+	<h2>Macrotristria Lachlani Explorer</h2>
+	<button id="move-btn">Move Macrotristria to Habitat</button>
+	<canvas id="canvas"></canvas>
+
+	<script>
+		let canvas = document.getElementById('canvas');
+		let ctx = canvas.getContext('2d');
+
+		let macrotristria = {
+			x: 100,
+			y: 150
+		};
+
+		let habitats = [
+			{x: 200, y: 50},
+			{x: 300, y: 250}
+		];
+
+		function draw() {
+			ctx.clearRect(0, 0, canvas.width, canvas.height);
+			drawMacrotristria(macrotristria.x, macrotristria.y);
+			for (let habitat of habitats) {
+				drawHabitat(habitat.x, habitat.y);
+			}
+		}
+
+		function drawMacrotristria(x, y) {
+			ctx.fillStyle = '#ff0000';
+			ctx.beginPath();
+			ctx.arc(x + 10, y - 20, 50, 0, Math.PI * 2);
+			ctx.fill();
+
+			ctx.font = '24px Arial';
+			ctx.textAlign = 'center';
+			ctx.textBaseline = 'middle';
+			ctx.fillStyle = '#000';
+			ctx.fillText('Macrotristria', x + 15, y - 10);
+
+		}
+
+		function drawHabitat(x, y) {
+			ctx.strokeStyle = '#00ff00';
+			ctx.lineWidth = 5;
+			ctx.beginPath();
+			ctx.rect(x - 50, y - 75, 100, 150);
+			ctx.stroke();
+
+			let habitatText = habitats.indexOf(habitats.find(h => h.x === x && h.y === y)) + 1;
+			ctx.font = '24px Arial';
+			ctx.textAlign = 'left';
+			ctx.textBaseline = 'top';
+			ctx.fillStyle = '#000';
+			ctx.fillText('Habitat ' + habitatText, x - 50, y);
+		}
+
+		function moveMacrotristria() {
+			let randomHabitatIndex = Math.floor(Math.random() * habitats.length);
+			macrotristria.x = habitats[randomHabitatIndex].x;
+			macrotristria.y = habitats[randomHabitatIndex].y;
+			draw();
+		}
+
+		document.getElementById('move-btn').addEventListener('click', moveMacrotristria);
+
+		draw();
+
+		setInterval(draw, 1000);
+	</script>
+</body>
+</html>
