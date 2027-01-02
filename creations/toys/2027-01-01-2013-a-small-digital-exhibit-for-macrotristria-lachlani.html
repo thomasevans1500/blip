@@ -1,0 +1,71 @@
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+
+  #exhibit {
+    width: 400px;
+    height: 300px;
+    border: 1px solid #ccc;
+    margin: 40px auto;
+  }
+</style>
+
+<div id="exhibit">
+  <canvas id="macrotristria-canvas" width="380" height="280"></canvas>
+  <button onclick="simulateMacrotristria()">Simulate Life Cycle</button>
+  <p>Click the button to see the Macrotristria lachlani life cycle in action!</p>
+</div>
+
+<script>
+  let beetleLifeCycle = [
+    { phase: 'Egg', stage: 1 },
+    { phase: 'Larva', stage: 2 },
+    { phase: 'Pupa', stage: 3 },
+    { phase: 'Adult', stage: 4 }
+  ];
+
+  function simulateMacrotristria() {
+    let currentStage = Math.floor(Math.random() * beetleLifeCycle.length);
+    drawBeetle(beetleLifeCycle[currentStage]);
+  }
+
+  function drawBeetle(stage) {
+    let canvas = document.getElementById('macrotristria-canvas');
+    let ctx = canvas.getContext('2d');
+
+    // Draw egg
+    if (stage.phase === 'Egg') {
+      ctx.fillStyle = '#ff9900';
+      ctx.beginPath();
+      ctx.arc(190, 150, 20, 0, Math.PI * 2);
+      ctx.fill();
+
+    // Draw larva
+    } else if (stage.phase === 'Larva') {
+      ctx.fillStyle = '#0099cc';
+      ctx.fillRect(170, 120, 60, 40);
+
+    // Draw pupa
+    } else if (stage.phase === 'Pupa') {
+      ctx.fillStyle = '#6666ff';
+      ctx.beginPath();
+      ctx.arc(190, 150, 20, 0, Math.PI * 2);
+      ctx.fill();
+
+    // Draw adult
+    } else if (stage.phase === 'Adult') {
+      ctx.fillStyle = '#000066';
+      ctx.fillRect(180, 140, 40, 60);
+
+      ctx.strokeStyle = '#ff9900';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(210, 170);
+      ctx.lineTo(230, 190);
+      ctx.stroke();
+
+    }
+  }
+</script>
