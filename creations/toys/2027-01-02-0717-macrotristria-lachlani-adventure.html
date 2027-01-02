@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    <title>Macrotristria Lachlani Adventure!</title>
+    <style>
+        /* simple styles to make it look fun */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+        
+        canvas {
+            border: 1px solid black;
+        }
+        
+        .game-container {
+            width: 400px;
+            height: 300px;
+            margin: auto;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: #fff;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="game-container">
+        <h1>Macrotristria Lachlani Adventure!</h1>
+        
+        <!-- canvas to draw the game on -->
+        <canvas id="game-canvas" width="400" height="300"></canvas>
+        
+        <!-- buttons for controls -->
+        <button id="start-button">Start</button>
+        <button id="pause-button">Pause</button>
+        <button id="reset-button">Reset</button>
+    </div>
+
+    <script>
+        // get the canvas and context
+        var canvas = document.getElementById('game-canvas');
+        var ctx = canvas.getContext('2d');
+
+        // set up some game variables
+        var playerX, playerY;
+        var nectarCollection = 0;
+
+        // draw the initial background
+        function initBackground() {
+            ctx.fillStyle = '#f2f2f2';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // draw some flowers for nectar collection
+            ctx.fillStyle = 'green';
+            ctx.beginPath();
+            ctx.arc(canvas.width / 2 + 50, canvas.height / 2 - 100, 20, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = 'blue';
+            ctx.beginPath();
+            ctx.arc(canvas.width / 2 - 150, canvas.height / 2 - 200, 30, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = 'yellow';
+            ctx.beginPath();
+            ctx.arc(canvas.width / 2 + 50, canvas.height / 2 + 100, 40, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // draw the player
+        function drawPlayer(x, y) {
+            ctx.fillStyle = 'red';
+            ctx.beginPath();
+            ctx.arc(x, y, 20, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.font = "14px Arial";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText('B', x + 10, y - 25);
+        }
+
+        // handle player movement
+        function movePlayer(e) {
+            if (e.key === 'ArrowLeft') {
+                playerX -= 5;
+            } else if (e.key === 'ArrowRight') {
+                playerX += 5;
+            }
+            
+            drawPlayer(playerX, playerY);
+        }
+
+        // handle nectar collection
+        function collectNectar(x, y) {
+            var distance = Math.sqrt(Math.pow(playerX - x, 2) + Math.pow(playerY - y, 2));
+            if (distance < 30 && ctx.getImageData(x, y, 1, 1).data[0] === 255) {
+                nectarCollection++;
+                console.log('Nectar collected!');
+                initBackground();
+            }
+        }
+
+        // start the game
+        function startGame() {
+            playerX = canvas.width / 2;
+            playerY = canvas.height - 100;
+
+            document.addEventListener('keydown', movePlayer);
+
+            setInterval(function() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                drawPlayer(playerX, playerY);
+                
+                // check for nectar collection
+                collectNectar(canvas.width / 2 + 50, canvas.height / 2 - 100);
+                collectNectar(canvas.width / 2 - 150, canvas.height / 2 - 200);
+                collectNectar(canvas.width / 2 + 50, canvas.height / 2 + 100);
+
+                // draw score
+                ctx.font = "24px Arial";
+                ctx.textAlign = "left";
+                ctx.textBaseline = "top";
+                ctx.fillText('Score: ' + nectarCollection, 10, 20);
+            }, 16); // 60fps
+
+            document.getElementById('start-button').disabled = true;
+        }
+
+        initBackground();
+        
+        // event listeners for buttons
+        document.getElementById('start-button').addEventListener('click', startGame);
+        document.getElementById('pause-button').addEventListener('click', function() {
+            clearInterval(intervalId);
+        });
+        document.getElementById('reset-button').addEventListener('click', function() {
+            nectarCollection = 0;
+            initBackground();
+        });
+
+    </script>
+</body>
+
+</html>
