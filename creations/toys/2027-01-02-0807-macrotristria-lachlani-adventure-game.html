@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    
+    <title>Macrotristria Lachlani Adventure Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+        
+        canvas {
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <h1>Macrotristria Lachlani Adventure Game</h1>
+    <canvas id="gameCanvas" width="400" height="300"></canvas>
+    
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let score = 0;
+        let currentQuestion = 0;
+        
+        // Define Macrotristria lachlani facts
+        const facts = [
+            {question: 'What is the primary food source of Macrotristria lachlani?', answer: 'Fungi'},
+            {question: 'In what type of habitat do Macrotristria lachlani beetles typically live?', answer: 'Grasslands'},
+            {question: 'How many species of Macrotristria lachlani are known to exist?', answer: '2'}
+        ];
+        
+        function drawQuestion(question) {
+            ctx.font = '24px Arial';
+            ctx.fillStyle = '#000';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            
+            ctx.fillText(`Q${currentQuestion + 1}: ${question.question}`, 20, 40);
+        }
+        
+        function drawAnswerOptions() {
+            const xSpacing = 100;
+            const ySpacing = 50;
+            let y = 80;
+            
+            facts[currentQuestion].answers.forEach((answer) => {
+                ctx.fillText(answer.text, (xSpacing * currentQuestion) + 20, y);
+                
+                // Highlight correct answer
+                if (answer.correct) {
+                    ctx.fillStyle = '#0f0';
+                    ctx.fillRect(xSpacing * currentQuestion - 5, y - 10, 15, 25);
+                    
+                    ctx.fillStyle = '#000';
+                }
+                
+                y += ySpacing;
+            });
+        }
+        
+        function drawScore() {
+            ctx.fillText(`Score: ${score}`, canvas.width - 120, 20);
+        }
+        
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion >= facts.length) {
+                alert('Game Over!');
+                
+                // Reset game state
+                score = 0;
+                currentQuestion = 0;
+            } else {
+                drawQuestion(facts[currentQuestion]);
+                drawAnswerOptions();
+                drawScore();
+            }
+        }
+        
+        function submitAnswer(answerIndex) {
+            const correctAnswerIndex = facts[currentQuestion].answers.findIndex((answer) => answer.correct);
+            
+            if (answerIndex === correctAnswerIndex) {
+                score++;
+                
+                // Change question
+                nextQuestion();
+            } else {
+                alert('Sorry, that\'s incorrect!');
+                
+                // Change question
+                nextQuestion();
+            }
+        }
+        
+        function initGame() {
+            drawQuestion(facts[currentQuestion]);
+            drawAnswerOptions();
+            drawScore();
+            
+            canvas.addEventListener('click', (e) => {
+                const rect = e.target.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                // Check for answer submission
+                if (x > 120 && x < 220 && y > 80 && y < 110) submitAnswer(0);
+                else if (x > 240 && x < 340 && y > 150 && y < 180) submitAnswer(1);
+            });
+        }
+        
+        initGame();
+    </script>
+</body>
+</html>
